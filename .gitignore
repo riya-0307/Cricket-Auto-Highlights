@@ -43,6 +43,12 @@
 !/docs/img/webapp_*.jpg
 !/reports/**
 
+# inputs (commentary PDFs) and outputs (tables, logs, reports); videos are NOT in git
+!/inputs/commentary/**
+!/outputs/**
+*.mp4
+*.ts
+
 # never
 __pycache__/
 .DS_Store

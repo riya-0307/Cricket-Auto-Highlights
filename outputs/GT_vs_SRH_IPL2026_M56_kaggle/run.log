@@ -1,0 +1,15 @@
+13:41:47 [     0s] START m56_gt_srh /kaggle/input/ipl-match-videos/m56_gt_srh.ts (full match)
+14:01:07 [  1160s] DECODED 12988 s
+14:40:05 [  3498s] SCOREBAR ['SRH final 86.0 - 9.0 balls 88.0']
+15:21:06 [  5959s] PREP_DONE
+15:21:06 [  5959s] CUTS_DONE
+15:21:18 [  5971s] MODE2 48 clips from 222 ball starts
+15:21:18 [  5971s] MODE1 63 clips
+15:35:29 [  6822s] SHOTS 222 balls {'DRIVE': 76, 'FLICK': 40, 'DEFENCE': 37, 'CUT': 30, 'PULL': 20, 'SWEEP': 16, '': 3} {'PACE': 205, 'SPIN': 17}
+15:35:30 [  6823s] ANNOTATE clips_extended.csv annotated 63 clips, 54 with a shot label
+15:35:30 [  6824s] ANNOTATE clips_mode2.csv annotated 48 clips, 48 with a shot label
+15:45:17 [  7410s] CAPTIONS ['[h264 @ 0x585b1ae6a5c0] co located POCs unavailable']
+15:45:17 [  7410s] WROTE GT_vs_SRH_IPL2026_M56_Mode1_ScoreBar_Highlights.mp4 524 MB
+15:52:52 [  7865s] CAPTIONS ['[h264 @ 0x5aab741a8500] co located POCs unavailable']
+15:52:52 [  7865s] WROTE GT_vs_SRH_IPL2026_M56_Mode2_NoScoreBar_Highlights.mp4 421 MB
+15:52:52 [  7865s] REELS_DONE GT_vs_SRH_IPL2026_M56

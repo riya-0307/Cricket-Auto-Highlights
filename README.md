@@ -31,6 +31,20 @@ On a Mac, build the Apple Vision text reader once: `swiftc -O tools/ocr.swift -o
 The server sends each upload to a Kaggle GPU job (`kaggle_notebooks/full_kaggle.py`) and needs a Kaggle account in
 `~/.kaggle/kaggle.json`. A full T20 broadcast takes about 2¼ hours on 2 × T4.
 
+## Inputs and outputs
+
+| Folder | What is in it |
+|---|---|
+| `inputs/commentary/<match>/` | Full ball-by-ball commentary (Cricbuzz, one PDF per innings) for the 10 IPL 2026 matches; parsed into `data/full/*.csv` |
+| `outputs/<match>/` | Results per match: `*_clips_mode1.csv` / `*_clips_mode2.csv` (every clip: source time, moment, over.ball, batter, bowler, shot, pace/spin, caption), `*_scorebar_events.csv` (ball-by-ball score read from the score bar), `*_shot_types.csv`, run logs, QA report PDFs |
+| `outputs/*.pdf` | BRD versions and the QA report |
+
+**Videos are not in git** (GitHub's 100 MB file limit, and IPL footage is copyrighted). They are in private
+Kaggle datasets, visible only to the account owner and people it is shared with:
+
+- Match broadcasts (10 full matches, ~36 GB): <https://www.kaggle.com/datasets/riya192/ipl-match-videos>
+- Highlight reels (the final Mode 1 / Mode 2 reels for each match in `outputs/`, ~4.6 GB): <https://www.kaggle.com/datasets/riya192/cricket-highlight-reels>
+
 ## Kaggle GPU jobs
 
 See [`kaggle_notebooks/README.md`](kaggle_notebooks/README.md).
