@@ -1,0 +1,20 @@
+public clips used: 1733
+pred     CUT  DEFENCE  DRIVE  FLICK  PULL  SWEEP
+truth                                           
+CUT       10        1      3      2     2      0
+DEFENCE    1       12      3      0     0      0
+DRIVE      7        4     55     12    10      2
+FLICK      1        1     12     26     4      3
+PULL       1        0      6      3    27      1
+SWEEP      1        0      3      1     3      4
+fold A {'acc': 0.602, 'majority_baseline': 0.407, 'macro_f1': 0.54}
+pred     CUT  DEFENCE  DRIVE  FLICK  PULL  SWEEP
+truth                                           
+CUT        9        1      6      1     1      0
+DEFENCE    5       10      0      5     2      0
+DRIVE      4        5     44      8     7      3
+FLICK      3        6     16     30     2      4
+PULL       2        1      3      1    22      3
+SWEEP      1        2      3      1     2      5
+fold B {'acc': 0.552, 'majority_baseline': 0.326, 'macro_f1': 0.496}
+SUMMARY {"A": {"acc": 0.602, "majority_baseline": 0.407, "macro_f1": 0.54}, "B": {"acc": 0.552, "majority_baseline": 0.326, "macro_f1": 0.496}, "lomo": {"acc": 0.571, "majority_baseline": 0.348, "macro_f1": 0.527}}

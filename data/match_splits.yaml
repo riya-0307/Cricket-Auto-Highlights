@@ -1,0 +1,26 @@
+# Match-level split for the auto-highlights pipeline (fixed 7 Dec 2026, before any test match was opened).
+# Source: a private Google Drive folder "cricket_replay_matches" with 10 full IPL 2026 broadcasts,
+# streamed by the Google Drive desktop app (not stored on the Mac). Drive file ids are kept in a private copy.
+# The files were renamed in Drive on 7 Dec; old "JioHotstar..." names are kept as `was` (matched by exact file size).
+# Rules:
+#  - split BY MATCH; a match never appears in two sets.
+#  - test = BRD T-15 blind test: run once, rules/models frozen, no tuning, no frames viewed before the run.
+#  - val  = used to tune rules/thresholds and pick models; train = auto-labels (score bar + full commentary).
+#  - MI vs RCB is the development match (rules were designed on it), so it can never be val or test.
+#  - Note: the file "Gt vs SRH Match 52.ts" is really RR vs GT, M52, IPL 2026 (Jaipur, 9 May; GT won by 77, bar + commentary agree). No overlap with test M56 (GT vs SRH).
+train:
+  - {file: "MI vs RCB Match 54.ts", match: M54, note: development match}
+  - {file: "PBKS vs MI Match 58.ts", match: M58, was: "JioHotstar ... Football.ts"}
+  - {file: "LSG vs CSK Match 59.ts", match: M59, was: "JioHotstar ... Football_2.ts"}
+  - {file: "CSK vs SRH Match 63.ts", match: M63, was: "JioHotstar ... Football_3.ts"}
+  - {file: "Gt vs SRH Match 52.ts", match: M52 (actually RR vs GT), commentary: "inputs/Gt vs RR Match 52/", was: "JioHotstar ... Football_4.ts"}
+  - {file: "CSK vs LSG Match 53.ts", match: M53, was: "JioHotstar ... Football_5.ts"}
+val:
+  - {file: "KKR vs GT Match 60.ts", match: M60, note: full commentary in inputs/KKR_vs_GT_IPL2026_M60}
+  - {file: "PBKS vs DC Match 55.ts", match: M55, was: "JioHotstar ... Football_7.ts"}
+# 9 Dec 2026: blind test DONE (models frozen in models/frozen_v2_20261208/, commentary opened after both reels).
+# 10 Dec: the misses on the test matches were studied to design Mode 2 rule R-M8, so these matches are NO LONGER BLIND.
+# A new blind test needs new matches.
+test:
+  - {file: "Tata IPL Match - 57 (KKR vs RCB).ts", match: M57}
+  - {file: "GT vs SRH Match 56.ts", match: M56, was: "JioHotstar ... Football_8.ts"}

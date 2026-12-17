@@ -1,0 +1,17 @@
+{
+ "A": {
+  "acc": 0.44,
+  "majority_baseline": 0.262,
+  "macro_f1": 0.388
+ },
+ "B": {
+  "acc": 0.459,
+  "majority_baseline": 0.263,
+  "macro_f1": 0.398
+ },
+ "lomo": {
+  "acc": 0.433,
+  "majority_baseline": 0.267,
+  "macro_f1": 0.379
+ }
+}

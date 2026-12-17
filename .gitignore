@@ -1,0 +1,51 @@
+# Allowlist: ignore everything, then add back what belongs in the repo.
+*
+!*/
+!.gitignore
+!README.md
+
+# pipeline code
+!/*.py
+!/run_full.sh
+/tn_mps.py
+/bakeoff_views.py
+/shots_histdiff.py
+!/configs/*.json
+!/kaggle_notebooks/*.py
+!/kaggle_notebooks/README.md
+/kaggle_notebooks/pose_kaggle.py
+!/tools/*.swift
+
+# web app
+!/webapp/server.py
+!/webapp/static/**
+
+# production models only (~20 MB)
+!/models/efficientnet_b0.pt
+!/models/delivery_gru.pt
+!/models/outcome_gru.pt
+!/models/shot_heads.pt
+!/models/shot_pose.pt
+
+# small ground-truth tables (scrubbed split file; raw videos, OCR, ASR, poses stay local)
+!/data/match_splits.yaml
+!/data/events_*.csv
+!/data/near_miss_truth.csv
+!/data/full/*.csv
+!/data/shot/*.csv
+
+# docs and reports
+!/docs/BRD_Cricket_Auto_Highlights.md
+!/docs/BRD_Cricket_Auto_Highlights.pdf
+!/docs/make_diagrams.py
+!/docs/img/pipeline_v3.png
+!/docs/img/system_v3.png
+!/docs/img/webapp_*.jpg
+!/reports/**
+
+# never
+__pycache__/
+.DS_Store
+._*
+*.private.*
+/reports/shot_type/v2_sheets/

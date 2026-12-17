@@ -1,0 +1,2706 @@
+{
+ "A": {
+  "balls": {
+   "legal": 2306,
+   "seen": 2273,
+   "correct": 1882
+  },
+  "events": {
+   "WICKET": {
+    "truth": 115,
+    "found": 113,
+    "extra": 0
+   },
+   "SIX": {
+    "truth": 208,
+    "found": 203,
+    "extra": 1
+   },
+   "FOUR": {
+    "truth": 306,
+    "found": 299,
+    "extra": 5
+   },
+   "MILESTONE": {
+    "truth": 26,
+    "found": 24,
+    "extra": 2
+   }
+  },
+  "mode2": {
+   "FOUR": {
+    "truth": 306,
+    "found": 287,
+    "right": 279
+   },
+   "SIX": {
+    "truth": 208,
+    "found": 198,
+    "right": 195
+   },
+   "WICKET": {
+    "truth": 115,
+    "found": 96,
+    "right": 93
+   }
+  }
+ },
+ "E": {
+  "balls": {
+   "legal": 2306,
+   "seen": 2294,
+   "correct": 1899
+  },
+  "events": {
+   "WICKET": {
+    "truth": 115,
+    "found": 110,
+    "extra": 0
+   },
+   "SIX": {
+    "truth": 208,
+    "found": 202,
+    "extra": 1
+   },
+   "FOUR": {
+    "truth": 306,
+    "found": 289,
+    "extra": 6
+   },
+   "MILESTONE": {
+    "truth": 26,
+    "found": 21,
+    "extra": 2
+   }
+  },
+  "mode2": {
+   "FOUR": {
+    "truth": 306,
+    "found": 280,
+    "right": 267
+   },
+   "SIX": {
+    "truth": 208,
+    "found": 197,
+    "right": 193
+   },
+   "WICKET": {
+    "truth": 115,
+    "found": 96,
+    "right": 93
+   }
+  }
+ },
+ "per_match": {
+  "kkrgt_A": {
+   "mode1": {
+    "GT_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 120,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "KKR_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 120,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "events": {
+     "GT_WICKET": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_SIX": {
+      "truth": 12,
+      "found": 12,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_FOUR": {
+      "truth": 16,
+      "found": 16,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_MILESTONE": {
+      "truth": 3,
+      "found": 3,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_WICKET": {
+      "truth": 2,
+      "found": 2,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_SIX": {
+      "truth": 22,
+      "found": 22,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_FOUR": {
+      "truth": 12,
+      "found": 12,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_MILESTONE": {
+      "truth": 3,
+      "found": 3,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 12,
+     "found": 9,
+     "by_type": {
+      "drop_or_chance": "3/5",
+      "review": "4/5",
+      "review_wide": "2/2"
+     },
+     "overlays": 10,
+     "overlays_unmatched": 1,
+     "missed": [
+      "GT 17.2 drop_or_chance (fingertip)",
+      "GT 17.3 review (reviewed)",
+      "KKR 15.2 drop_or_chance (chance)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 28,
+     "found": 26,
+     "right": 23
+    },
+    "SIX": {
+     "truth": 34,
+     "found": 30,
+     "right": 30
+    },
+    "WICKET": {
+     "truth": 6,
+     "found": 4,
+     "right": 3
+    },
+    "clips": 67,
+    "precision": 0.91
+   },
+   "agree": null,
+   "mode1_clips": 90
+  },
+  "kkrgt_E": {
+   "mode1": {
+    "GT_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 120,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "KKR_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 120,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "events": {
+     "GT_WICKET": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_SIX": {
+      "truth": 12,
+      "found": 11,
+      "recall": 0.9166666666666666,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 0.9090909090909091
+     },
+     "GT_FOUR": {
+      "truth": 16,
+      "found": 16,
+      "recall": 1.0,
+      "extra": 2,
+      "precision": 0.8888888888888888,
+      "over_exact": 1.0
+     },
+     "GT_MILESTONE": {
+      "truth": 3,
+      "found": 3,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_WICKET": {
+      "truth": 2,
+      "found": 2,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_SIX": {
+      "truth": 22,
+      "found": 22,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_FOUR": {
+      "truth": 12,
+      "found": 12,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_MILESTONE": {
+      "truth": 3,
+      "found": 3,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 12,
+     "found": 9,
+     "by_type": {
+      "drop_or_chance": "3/5",
+      "review": "4/5",
+      "review_wide": "2/2"
+     },
+     "overlays": 10,
+     "overlays_unmatched": 1,
+     "missed": [
+      "GT 17.2 drop_or_chance (fingertip)",
+      "GT 17.3 review (reviewed)",
+      "KKR 15.2 drop_or_chance (chance)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 28,
+     "found": 24,
+     "right": 19
+    },
+    "SIX": {
+     "truth": 34,
+     "found": 30,
+     "right": 29
+    },
+    "WICKET": {
+     "truth": 6,
+     "found": 4,
+     "right": 3
+    },
+    "clips": 65,
+    "precision": 0.908
+   },
+   "agree": {
+    "live_seconds": 7298,
+    "both_live": 7298,
+    "same_state": 0.9838
+   },
+   "mode1_clips": 91
+  },
+  "rcbmi_A": {
+   "mode1": {
+    "MI_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 120,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "RCB_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 118,
+     "seen_pct": 0.983,
+     "correct": 118,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "events": {
+     "MI_WICKET": {
+      "truth": 7,
+      "found": 7,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 0.8571428571428571
+     },
+     "MI_SIX": {
+      "truth": 6,
+      "found": 6,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_FOUR": {
+      "truth": 12,
+      "found": 12,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_WICKET": {
+      "truth": 8,
+      "found": 8,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_SIX": {
+      "truth": 9,
+      "found": 9,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_FOUR": {
+      "truth": 9,
+      "found": 9,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 7,
+     "found": 4,
+     "by_type": {
+      "drop_or_chance": "1/2",
+      "review": "3/4",
+      "review_wide": "0/1"
+     },
+     "overlays": 4,
+     "overlays_unmatched": 0,
+     "missed": [
+      "MI 14.2 review_wide (review)",
+      "RCB 1.1 review (review)",
+      "RCB 4.5 drop_or_chance (chance)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 21,
+     "found": 20,
+     "right": 20
+    },
+    "SIX": {
+     "truth": 15,
+     "found": 15,
+     "right": 15
+    },
+    "WICKET": {
+     "truth": 15,
+     "found": 14,
+     "right": 14
+    },
+    "clips": 58,
+    "precision": 0.845
+   },
+   "agree": null,
+   "mode1_clips": 71
+  },
+  "rcbmi_E": {
+   "mode1": {
+    "MI_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 120,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "RCB_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 119,
+     "seen_pct": 0.992,
+     "correct": 119,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "events": {
+     "MI_WICKET": {
+      "truth": 7,
+      "found": 7,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_SIX": {
+      "truth": 6,
+      "found": 6,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_FOUR": {
+      "truth": 12,
+      "found": 12,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_WICKET": {
+      "truth": 8,
+      "found": 8,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_SIX": {
+      "truth": 9,
+      "found": 9,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_FOUR": {
+      "truth": 9,
+      "found": 9,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 7,
+     "found": 4,
+     "by_type": {
+      "drop_or_chance": "1/2",
+      "review": "3/4",
+      "review_wide": "0/1"
+     },
+     "overlays": 4,
+     "overlays_unmatched": 0,
+     "missed": [
+      "MI 14.2 review_wide (review)",
+      "RCB 1.1 review (review)",
+      "RCB 4.5 drop_or_chance (chance)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 21,
+     "found": 20,
+     "right": 20
+    },
+    "SIX": {
+     "truth": 15,
+     "found": 15,
+     "right": 15
+    },
+    "WICKET": {
+     "truth": 15,
+     "found": 14,
+     "right": 14
+    },
+    "clips": 58,
+    "precision": 0.845
+   },
+   "agree": {
+    "live_seconds": 8538,
+    "both_live": 8538,
+    "same_state": 0.9822
+   },
+   "mode1_clips": 71
+  },
+  "m52_gt_srh_A": {
+   "mode1": {
+    "GT_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 4,
+     "correct_pct_of_seen": 0.033,
+     "mismatches": [
+      "0.3: bar 14.0-0.0 vs commentary 13-0",
+      "0.4: bar 15.0-0.0 vs commentary 14-0",
+      "0.5: bar 17.0-0.0 vs commentary 16-0",
+      "0.6: bar 18.0-0.0 vs commentary 17-0",
+      "1.1: bar 18.0-0.0 vs commentary 17-0",
+      "1.2: bar 19.0-0.0 vs commentary 18-0",
+      "1.3: bar 21.0-0.0 vs commentary 19-0",
+      "1.4: bar 25.0-0.0 vs commentary 24-0",
+      "1.5: bar 25.0-0.0 vs commentary 24-0",
+      "1.6: bar 26.0-0.0 vs commentary 25-0"
+     ]
+    },
+    "RR_T1b": {
+     "legal_balls": 99,
+     "seen_on_bar": 98,
+     "seen_pct": 0.99,
+     "correct": 97,
+     "correct_pct_of_seen": 0.99,
+     "mismatches": [
+      "9.1: bar 95.0-5.0 vs commentary 97-5"
+     ]
+    },
+    "events": {
+     "GT_WICKET": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_SIX": {
+      "truth": 11,
+      "found": 11,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_FOUR": {
+      "truth": 19,
+      "found": 19,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_MILESTONE": {
+      "truth": 2,
+      "found": 1,
+      "recall": 0.5,
+      "extra": 1,
+      "precision": 0.5,
+      "over_exact": 1.0
+     },
+     "RR_WICKET": {
+      "truth": 10,
+      "found": 9,
+      "recall": 0.9,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RR_SIX": {
+      "truth": 9,
+      "found": 9,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RR_FOUR": {
+      "truth": 13,
+      "found": 12,
+      "recall": 0.9230769230769231,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RR_MILESTONE": {
+      "truth": 0,
+      "found": 0,
+      "recall": 0.0,
+      "extra": 0,
+      "precision": 0.0,
+      "over_exact": 0.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 5,
+     "found": 5,
+     "by_type": {
+      "drop_or_chance": "1/1",
+      "review": "4/4"
+     },
+     "overlays": 6,
+     "overlays_unmatched": 1,
+     "missed": []
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 32,
+     "found": 29,
+     "right": 29
+    },
+    "SIX": {
+     "truth": 20,
+     "found": 19,
+     "right": 19
+    },
+    "WICKET": {
+     "truth": 14,
+     "found": 12,
+     "right": 12
+    },
+    "clips": 64,
+    "precision": 0.953
+   },
+   "agree": null,
+   "mode1_clips": 81
+  },
+  "m52_gt_srh_E": {
+   "mode1": {
+    "GT_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 4,
+     "correct_pct_of_seen": 0.033,
+     "mismatches": [
+      "0.3: bar 14.0-0.0 vs commentary 13-0",
+      "0.4: bar 15.0-0.0 vs commentary 14-0",
+      "0.5: bar 17.0-0.0 vs commentary 16-0",
+      "0.6: bar 18.0-0.0 vs commentary 17-0",
+      "1.1: bar 18.0-0.0 vs commentary 17-0",
+      "1.2: bar 19.0-0.0 vs commentary 18-0",
+      "1.3: bar 21.0-0.0 vs commentary 19-0",
+      "1.4: bar 25.0-0.0 vs commentary 24-0",
+      "1.5: bar 25.0-0.0 vs commentary 24-0",
+      "1.6: bar 26.0-0.0 vs commentary 25-0"
+     ]
+    },
+    "RR_T1b": {
+     "legal_balls": 99,
+     "seen_on_bar": 98,
+     "seen_pct": 0.99,
+     "correct": 97,
+     "correct_pct_of_seen": 0.99,
+     "mismatches": [
+      "9.1: bar 95.0-5.0 vs commentary 97-5"
+     ]
+    },
+    "events": {
+     "GT_WICKET": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_SIX": {
+      "truth": 11,
+      "found": 11,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_FOUR": {
+      "truth": 19,
+      "found": 19,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_MILESTONE": {
+      "truth": 2,
+      "found": 0,
+      "recall": 0.0,
+      "extra": 1,
+      "precision": 0.0,
+      "over_exact": 0.0
+     },
+     "RR_WICKET": {
+      "truth": 10,
+      "found": 9,
+      "recall": 0.9,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RR_SIX": {
+      "truth": 9,
+      "found": 9,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 0.8888888888888888
+     },
+     "RR_FOUR": {
+      "truth": 13,
+      "found": 11,
+      "recall": 0.8461538461538461,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RR_MILESTONE": {
+      "truth": 0,
+      "found": 0,
+      "recall": 0.0,
+      "extra": 0,
+      "precision": 0.0,
+      "over_exact": 0.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 5,
+     "found": 5,
+     "by_type": {
+      "drop_or_chance": "1/1",
+      "review": "4/4"
+     },
+     "overlays": 7,
+     "overlays_unmatched": 2,
+     "missed": []
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 32,
+     "found": 28,
+     "right": 28
+    },
+    "SIX": {
+     "truth": 20,
+     "found": 19,
+     "right": 19
+    },
+    "WICKET": {
+     "truth": 14,
+     "found": 12,
+     "right": 12
+    },
+    "clips": 63,
+    "precision": 0.952
+   },
+   "agree": {
+    "live_seconds": 6665,
+    "both_live": 6665,
+    "same_state": 0.919
+   },
+   "mode1_clips": 78
+  },
+  "m53_csk_lsg_A": {
+   "mode1": {
+    "CSK_T1b": {
+     "legal_balls": 116,
+     "seen_on_bar": 112,
+     "seen_pct": 0.966,
+     "correct": 112,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "LSG_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 33,
+     "correct_pct_of_seen": 0.275,
+     "mismatches": [
+      "5.4: bar 89.0-1.0 vs commentary 85-1",
+      "5.5: bar 91.0-1.0 vs commentary 87-1",
+      "5.6: bar 91.0-1.0 vs commentary 87-1",
+      "6.1: bar 92.0-1.0 vs commentary 88-1",
+      "6.2: bar 92.0-2.0 vs commentary 88-2",
+      "6.3: bar 94.0-2.0 vs commentary 90-2",
+      "6.4: bar 94.0-2.0 vs commentary 90-2",
+      "6.5: bar 94.0-2.0 vs commentary 90-2",
+      "6.6: bar 94.0-2.0 vs commentary 90-2",
+      "7.1: bar 95.0-2.0 vs commentary 91-2"
+     ]
+    },
+    "events": {
+     "CSK_WICKET": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_SIX": {
+      "truth": 16,
+      "found": 14,
+      "recall": 0.875,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 0.9285714285714286
+     },
+     "CSK_FOUR": {
+      "truth": 10,
+      "found": 10,
+      "recall": 1.0,
+      "extra": 1,
+      "precision": 0.9090909090909091,
+      "over_exact": 0.9
+     },
+     "CSK_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_WICKET": {
+      "truth": 8,
+      "found": 8,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_SIX": {
+      "truth": 11,
+      "found": 11,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_FOUR": {
+      "truth": 16,
+      "found": 16,
+      "recall": 1.0,
+      "extra": 1,
+      "precision": 0.9411764705882353,
+      "over_exact": 1.0
+     },
+     "LSG_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 13,
+     "found": 8,
+     "by_type": {
+      "drop_or_chance": "2/5",
+      "review": "6/8"
+     },
+     "overlays": 10,
+     "overlays_unmatched": 2,
+     "missed": [
+      "CSK 2.4 drop_or_chance (drops)",
+      "CSK 11.6 drop_or_chance (fingertips)",
+      "CSK 14.2 review (review)",
+      "LSG 14.1 review (review)",
+      "LSG 15.1 drop_or_chance (drops)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 26,
+     "found": 25,
+     "right": 25
+    },
+    "SIX": {
+     "truth": 27,
+     "found": 25,
+     "right": 24
+    },
+    "WICKET": {
+     "truth": 13,
+     "found": 11,
+     "right": 11
+    },
+    "clips": 74,
+    "precision": 0.824
+   },
+   "agree": null,
+   "mode1_clips": 86
+  },
+  "m53_csk_lsg_E": {
+   "mode1": {
+    "CSK_T1b": {
+     "legal_balls": 116,
+     "seen_on_bar": 116,
+     "seen_pct": 1.0,
+     "correct": 116,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "LSG_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 119,
+     "seen_pct": 0.992,
+     "correct": 32,
+     "correct_pct_of_seen": 0.269,
+     "mismatches": [
+      "5.4: bar 89.0-1.0 vs commentary 85-1",
+      "5.5: bar 91.0-1.0 vs commentary 87-1",
+      "5.6: bar 91.0-1.0 vs commentary 87-1",
+      "6.1: bar 92.0-1.0 vs commentary 88-1",
+      "6.2: bar 92.0-2.0 vs commentary 88-2",
+      "6.3: bar 94.0-2.0 vs commentary 90-2",
+      "6.4: bar 94.0-2.0 vs commentary 90-2",
+      "6.5: bar 94.0-2.0 vs commentary 90-2",
+      "6.6: bar 94.0-2.0 vs commentary 90-2",
+      "7.1: bar 95.0-2.0 vs commentary 91-2"
+     ]
+    },
+    "events": {
+     "CSK_WICKET": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_SIX": {
+      "truth": 16,
+      "found": 16,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 0.9375
+     },
+     "CSK_FOUR": {
+      "truth": 10,
+      "found": 9,
+      "recall": 0.9,
+      "extra": 1,
+      "precision": 0.9,
+      "over_exact": 1.0
+     },
+     "CSK_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_WICKET": {
+      "truth": 8,
+      "found": 8,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_SIX": {
+      "truth": 11,
+      "found": 11,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_FOUR": {
+      "truth": 16,
+      "found": 15,
+      "recall": 0.9375,
+      "extra": 1,
+      "precision": 0.9375,
+      "over_exact": 0.8666666666666667
+     },
+     "LSG_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 13,
+     "found": 8,
+     "by_type": {
+      "drop_or_chance": "2/5",
+      "review": "6/8"
+     },
+     "overlays": 10,
+     "overlays_unmatched": 2,
+     "missed": [
+      "CSK 2.4 drop_or_chance (drops)",
+      "CSK 11.6 drop_or_chance (fingertips)",
+      "CSK 14.2 review (review)",
+      "LSG 14.1 review (review)",
+      "LSG 15.1 drop_or_chance (drops)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 26,
+     "found": 25,
+     "right": 25
+    },
+    "SIX": {
+     "truth": 27,
+     "found": 25,
+     "right": 24
+    },
+    "WICKET": {
+     "truth": 13,
+     "found": 11,
+     "right": 11
+    },
+    "clips": 74,
+    "precision": 0.824
+   },
+   "agree": {
+    "live_seconds": 8199,
+    "both_live": 8199,
+    "same_state": 0.9006
+   },
+   "mode1_clips": 89
+  },
+  "m55_pbks_dc_A": {
+   "mode1": {
+    "DC_T1b": {
+     "legal_balls": 114,
+     "seen_on_bar": 109,
+     "seen_pct": 0.956,
+     "correct": 109,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "PBKS_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 115,
+     "seen_pct": 0.958,
+     "correct": 115,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "events": {
+     "DC_WICKET": {
+      "truth": 7,
+      "found": 7,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "DC_SIX": {
+      "truth": 11,
+      "found": 10,
+      "recall": 0.9090909090909091,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "DC_FOUR": {
+      "truth": 21,
+      "found": 19,
+      "recall": 0.9047619047619048,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 0.9473684210526315
+     },
+     "DC_MILESTONE": {
+      "truth": 2,
+      "found": 2,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_WICKET": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_SIX": {
+      "truth": 13,
+      "found": 12,
+      "recall": 0.9230769230769231,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_FOUR": {
+      "truth": 15,
+      "found": 14,
+      "recall": 0.9333333333333333,
+      "extra": 2,
+      "precision": 0.875,
+      "over_exact": 1.0
+     },
+     "PBKS_MILESTONE": {
+      "truth": 2,
+      "found": 2,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 8,
+     "found": 1,
+     "by_type": {
+      "drop_or_chance": "1/8"
+     },
+     "overlays": 3,
+     "overlays_unmatched": 2,
+     "missed": [
+      "DC 0.3 drop_or_chance (drops)",
+      "DC 6.3 drop_or_chance (dropped)",
+      "PBKS 1.3 drop_or_chance (drops)",
+      "PBKS 1.4 drop_or_chance (drops)",
+      "PBKS 5.3 drop_or_chance (drops)",
+      "PBKS 12.1 drop_or_chance (drops)",
+      "PBKS 18.5 drop_or_chance (drops)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 36,
+     "found": 33,
+     "right": 31
+    },
+    "SIX": {
+     "truth": 24,
+     "found": 23,
+     "right": 22
+    },
+    "WICKET": {
+     "truth": 12,
+     "found": 9,
+     "right": 8
+    },
+    "clips": 73,
+    "precision": 0.877
+   },
+   "agree": null,
+   "mode1_clips": 80
+  },
+  "m55_pbks_dc_E": {
+   "mode1": {
+    "DC_T1b": {
+     "legal_balls": 114,
+     "seen_on_bar": 114,
+     "seen_pct": 1.0,
+     "correct": 114,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "PBKS_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 116,
+     "seen_pct": 0.967,
+     "correct": 116,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "events": {
+     "DC_WICKET": {
+      "truth": 7,
+      "found": 7,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "DC_SIX": {
+      "truth": 11,
+      "found": 11,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "DC_FOUR": {
+      "truth": 21,
+      "found": 19,
+      "recall": 0.9047619047619048,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "DC_MILESTONE": {
+      "truth": 2,
+      "found": 2,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_WICKET": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_SIX": {
+      "truth": 13,
+      "found": 13,
+      "recall": 1.0,
+      "extra": 1,
+      "precision": 0.9285714285714286,
+      "over_exact": 1.0
+     },
+     "PBKS_FOUR": {
+      "truth": 15,
+      "found": 13,
+      "recall": 0.8666666666666667,
+      "extra": 1,
+      "precision": 0.9285714285714286,
+      "over_exact": 1.0
+     },
+     "PBKS_MILESTONE": {
+      "truth": 2,
+      "found": 1,
+      "recall": 0.5,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 8,
+     "found": 1,
+     "by_type": {
+      "drop_or_chance": "1/8"
+     },
+     "overlays": 2,
+     "overlays_unmatched": 1,
+     "missed": [
+      "DC 0.3 drop_or_chance (drops)",
+      "DC 6.3 drop_or_chance (dropped)",
+      "PBKS 1.3 drop_or_chance (drops)",
+      "PBKS 1.4 drop_or_chance (drops)",
+      "PBKS 5.3 drop_or_chance (drops)",
+      "PBKS 12.1 drop_or_chance (drops)",
+      "PBKS 18.5 drop_or_chance (drops)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 36,
+     "found": 31,
+     "right": 28
+    },
+    "SIX": {
+     "truth": 24,
+     "found": 22,
+     "right": 21
+    },
+    "WICKET": {
+     "truth": 12,
+     "found": 9,
+     "right": 8
+    },
+    "clips": 70,
+    "precision": 0.871
+   },
+   "agree": {
+    "live_seconds": 6815,
+    "both_live": 6815,
+    "same_state": 0.9092
+   },
+   "mode1_clips": 78
+  },
+  "m58_pbks_mi_A": {
+   "mode1": {
+    "MI_T1b": {
+     "legal_balls": 119,
+     "seen_on_bar": 117,
+     "seen_pct": 0.983,
+     "correct": 116,
+     "correct_pct_of_seen": 0.991,
+     "mismatches": [
+      "14.3: bar 128.0-3.0 vs commentary 127-3"
+     ]
+    },
+    "PBKS_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 119,
+     "seen_pct": 0.992,
+     "correct": 119,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "events": {
+     "MI_WICKET": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_SIX": {
+      "truth": 16,
+      "found": 16,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_FOUR": {
+      "truth": 13,
+      "found": 13,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_WICKET": {
+      "truth": 8,
+      "found": 8,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_SIX": {
+      "truth": 12,
+      "found": 12,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_FOUR": {
+      "truth": 19,
+      "found": 18,
+      "recall": 0.9473684210526315,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 11,
+     "found": 5,
+     "by_type": {
+      "drop_or_chance": "1/6",
+      "review": "4/4",
+      "review_wide": "0/1"
+     },
+     "overlays": 9,
+     "overlays_unmatched": 4,
+     "missed": [
+      "MI 1.4 drop_or_chance (chance)",
+      "MI 11.5 drop_or_chance (drops)",
+      "MI 14.6 review_wide (review)",
+      "PBKS 3.3 drop_or_chance (chance)",
+      "PBKS 6.5 drop_or_chance (put down;spilled)",
+      "PBKS 18.2 drop_or_chance (dropped)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 32,
+     "found": 30,
+     "right": 30
+    },
+    "SIX": {
+     "truth": 28,
+     "found": 28,
+     "right": 28
+    },
+    "WICKET": {
+     "truth": 12,
+     "found": 11,
+     "right": 11
+    },
+    "clips": 77,
+    "precision": 0.896
+   },
+   "agree": null,
+   "mode1_clips": 95
+  },
+  "m58_pbks_mi_E": {
+   "mode1": {
+    "MI_T1b": {
+     "legal_balls": 119,
+     "seen_on_bar": 118,
+     "seen_pct": 0.992,
+     "correct": 117,
+     "correct_pct_of_seen": 0.992,
+     "mismatches": [
+      "14.3: bar 128.0-3.0 vs commentary 127-3"
+     ]
+    },
+    "PBKS_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 120,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "events": {
+     "MI_WICKET": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_SIX": {
+      "truth": 16,
+      "found": 16,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_FOUR": {
+      "truth": 13,
+      "found": 13,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "MI_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_WICKET": {
+      "truth": 8,
+      "found": 8,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_SIX": {
+      "truth": 12,
+      "found": 12,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_FOUR": {
+      "truth": 19,
+      "found": 18,
+      "recall": 0.9473684210526315,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "PBKS_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 11,
+     "found": 5,
+     "by_type": {
+      "drop_or_chance": "1/6",
+      "review": "4/4",
+      "review_wide": "0/1"
+     },
+     "overlays": 9,
+     "overlays_unmatched": 4,
+     "missed": [
+      "MI 1.4 drop_or_chance (chance)",
+      "MI 11.5 drop_or_chance (drops)",
+      "MI 14.6 review_wide (review)",
+      "PBKS 3.3 drop_or_chance (chance)",
+      "PBKS 6.5 drop_or_chance (put down;spilled)",
+      "PBKS 18.2 drop_or_chance (dropped)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 32,
+     "found": 29,
+     "right": 29
+    },
+    "SIX": {
+     "truth": 28,
+     "found": 28,
+     "right": 28
+    },
+    "WICKET": {
+     "truth": 12,
+     "found": 11,
+     "right": 11
+    },
+    "clips": 76,
+    "precision": 0.895
+   },
+   "agree": {
+    "live_seconds": 7017,
+    "both_live": 7017,
+    "same_state": 0.9695
+   },
+   "mode1_clips": 93
+  },
+  "m59_lsg_csk_A": {
+   "mode1": {
+    "CSK_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 113,
+     "seen_pct": 0.942,
+     "correct": 113,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "LSG_T1b": {
+     "legal_balls": 100,
+     "seen_on_bar": 99,
+     "seen_pct": 0.99,
+     "correct": 99,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "events": {
+     "CSK_WICKET": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_SIX": {
+      "truth": 9,
+      "found": 9,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_FOUR": {
+      "truth": 16,
+      "found": 16,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 0.875
+     },
+     "CSK_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_WICKET": {
+      "truth": 3,
+      "found": 3,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_SIX": {
+      "truth": 13,
+      "found": 12,
+      "recall": 0.9230769230769231,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_FOUR": {
+      "truth": 15,
+      "found": 15,
+      "recall": 1.0,
+      "extra": 1,
+      "precision": 0.9375,
+      "over_exact": 1.0
+     },
+     "LSG_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 4,
+     "found": 1,
+     "by_type": {
+      "drop_or_chance": "0/2",
+      "review": "1/2"
+     },
+     "overlays": 1,
+     "overlays_unmatched": 0,
+     "missed": [
+      "CSK 4.5 review (review)",
+      "LSG 14.3 drop_or_chance (survives)",
+      "LSG 16.2 drop_or_chance (dropped;spilled)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 31,
+     "found": 30,
+     "right": 30
+    },
+    "SIX": {
+     "truth": 22,
+     "found": 22,
+     "right": 21
+    },
+    "WICKET": {
+     "truth": 8,
+     "found": 8,
+     "right": 8
+    },
+    "clips": 70,
+    "precision": 0.886
+   },
+   "agree": null,
+   "mode1_clips": 68
+  },
+  "m59_lsg_csk_E": {
+   "mode1": {
+    "CSK_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 119,
+     "seen_pct": 0.992,
+     "correct": 118,
+     "correct_pct_of_seen": 0.992,
+     "mismatches": [
+      "15.6: bar 115.0-3.0 vs commentary 142-5"
+     ]
+    },
+    "LSG_T1b": {
+     "legal_balls": 100,
+     "seen_on_bar": 99,
+     "seen_pct": 0.99,
+     "correct": 98,
+     "correct_pct_of_seen": 0.99,
+     "mismatches": [
+      "11.1: bar 130.0-1.0 vs commentary 130-0"
+     ]
+    },
+    "events": {
+     "CSK_WICKET": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_SIX": {
+      "truth": 9,
+      "found": 9,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_FOUR": {
+      "truth": 16,
+      "found": 16,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_WICKET": {
+      "truth": 3,
+      "found": 3,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "LSG_SIX": {
+      "truth": 13,
+      "found": 11,
+      "recall": 0.8461538461538461,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 0.8181818181818182
+     },
+     "LSG_FOUR": {
+      "truth": 15,
+      "found": 13,
+      "recall": 0.8666666666666667,
+      "extra": 1,
+      "precision": 0.9285714285714286,
+      "over_exact": 0.9230769230769231
+     },
+     "LSG_MILESTONE": {
+      "truth": 1,
+      "found": 0,
+      "recall": 0.0,
+      "extra": 0,
+      "precision": 0.0,
+      "over_exact": 0.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 4,
+     "found": 1,
+     "by_type": {
+      "drop_or_chance": "0/2",
+      "review": "1/2"
+     },
+     "overlays": 1,
+     "overlays_unmatched": 0,
+     "missed": [
+      "CSK 4.5 review (review)",
+      "LSG 14.3 drop_or_chance (survives)",
+      "LSG 16.2 drop_or_chance (dropped;spilled)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 31,
+     "found": 30,
+     "right": 30
+    },
+    "SIX": {
+     "truth": 22,
+     "found": 22,
+     "right": 21
+    },
+    "WICKET": {
+     "truth": 8,
+     "found": 8,
+     "right": 8
+    },
+    "clips": 70,
+    "precision": 0.886
+   },
+   "agree": {
+    "live_seconds": 6005,
+    "both_live": 6005,
+    "same_state": 0.8669
+   },
+   "mode1_clips": 66
+  },
+  "m63_csk_srh_A": {
+   "mode1": {
+    "CSK_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 120,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "SRH_T1b": {
+     "legal_balls": 114,
+     "seen_on_bar": 114,
+     "seen_pct": 1.0,
+     "correct": 34,
+     "correct_pct_of_seen": 0.298,
+     "mismatches": [
+      "5.3: bar 39.0-1.0 vs commentary 40-1",
+      "5.4: bar 39.0-1.0 vs commentary 40-1",
+      "5.5: bar 45.0-1.0 vs commentary 46-1",
+      "5.6: bar 45.0-1.0 vs commentary 46-1",
+      "6.1: bar 45.0-1.0 vs commentary 46-1",
+      "6.2: bar 46.0-1.0 vs commentary 47-1",
+      "6.3: bar 47.0-1.0 vs commentary 48-1",
+      "6.4: bar 47.0-1.0 vs commentary 48-1",
+      "6.5: bar 47.0-1.0 vs commentary 48-1",
+      "6.6: bar 53.0-1.0 vs commentary 54-1"
+     ]
+    },
+    "events": {
+     "CSK_WICKET": {
+      "truth": 7,
+      "found": 7,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_SIX": {
+      "truth": 10,
+      "found": 10,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_FOUR": {
+      "truth": 15,
+      "found": 15,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_MILESTONE": {
+      "truth": 0,
+      "found": 0,
+      "recall": 0.0,
+      "extra": 0,
+      "precision": 0.0,
+      "over_exact": 0.0
+     },
+     "SRH_WICKET": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_SIX": {
+      "truth": 7,
+      "found": 7,
+      "recall": 1.0,
+      "extra": 1,
+      "precision": 0.875,
+      "over_exact": 1.0
+     },
+     "SRH_FOUR": {
+      "truth": 19,
+      "found": 18,
+      "recall": 0.9473684210526315,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_MILESTONE": {
+      "truth": 1,
+      "found": 0,
+      "recall": 0.0,
+      "extra": 1,
+      "precision": 0.0,
+      "over_exact": 0.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 6,
+     "found": 3,
+     "by_type": {
+      "drop_or_chance": "0/3",
+      "review": "2/2",
+      "review_wide": "1/1"
+     },
+     "overlays": 4,
+     "overlays_unmatched": 1,
+     "missed": [
+      "CSK 3.2 drop_or_chance (drops)",
+      "CSK 12.3 drop_or_chance (drops)",
+      "SRH 10.1 drop_or_chance (chance;dropped)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 34,
+     "found": 34,
+     "right": 33
+    },
+    "SIX": {
+     "truth": 17,
+     "found": 16,
+     "right": 16
+    },
+    "WICKET": {
+     "truth": 12,
+     "found": 10,
+     "right": 9
+    },
+    "clips": 68,
+    "precision": 0.897
+   },
+   "agree": null,
+   "mode1_clips": 73
+  },
+  "m63_csk_srh_E": {
+   "mode1": {
+    "CSK_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 119,
+     "correct_pct_of_seen": 0.992,
+     "mismatches": [
+      "15.6: bar 122.0-4.0 vs commentary 144-4"
+     ]
+    },
+    "SRH_T1b": {
+     "legal_balls": 114,
+     "seen_on_bar": 114,
+     "seen_pct": 1.0,
+     "correct": 33,
+     "correct_pct_of_seen": 0.289,
+     "mismatches": [
+      "5.3: bar 39.0-1.0 vs commentary 40-1",
+      "5.4: bar 39.0-1.0 vs commentary 40-1",
+      "5.5: bar 45.0-1.0 vs commentary 46-1",
+      "5.6: bar 45.0-1.0 vs commentary 46-1",
+      "6.1: bar 45.0-1.0 vs commentary 46-1",
+      "6.2: bar 46.0-1.0 vs commentary 47-1",
+      "6.3: bar 47.0-1.0 vs commentary 48-1",
+      "6.4: bar 47.0-1.0 vs commentary 48-1",
+      "6.5: bar 47.0-1.0 vs commentary 48-1",
+      "6.6: bar 53.0-1.0 vs commentary 54-1"
+     ]
+    },
+    "events": {
+     "CSK_WICKET": {
+      "truth": 7,
+      "found": 4,
+      "recall": 0.5714285714285714,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_SIX": {
+      "truth": 10,
+      "found": 7,
+      "recall": 0.7,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_FOUR": {
+      "truth": 15,
+      "found": 10,
+      "recall": 0.6666666666666666,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "CSK_MILESTONE": {
+      "truth": 0,
+      "found": 0,
+      "recall": 0.0,
+      "extra": 0,
+      "precision": 0.0,
+      "over_exact": 0.0
+     },
+     "SRH_WICKET": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_SIX": {
+      "truth": 7,
+      "found": 7,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_FOUR": {
+      "truth": 19,
+      "found": 19,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_MILESTONE": {
+      "truth": 1,
+      "found": 0,
+      "recall": 0.0,
+      "extra": 1,
+      "precision": 0.0,
+      "over_exact": 0.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 6,
+     "found": 3,
+     "by_type": {
+      "drop_or_chance": "0/3",
+      "review": "2/2",
+      "review_wide": "1/1"
+     },
+     "overlays": 4,
+     "overlays_unmatched": 1,
+     "missed": [
+      "CSK 3.2 drop_or_chance (drops)",
+      "CSK 12.3 drop_or_chance (drops)",
+      "SRH 10.1 drop_or_chance (chance;dropped)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 34,
+     "found": 34,
+     "right": 32
+    },
+    "SIX": {
+     "truth": 17,
+     "found": 16,
+     "right": 16
+    },
+    "WICKET": {
+     "truth": 12,
+     "found": 10,
+     "right": 9
+    },
+    "clips": 68,
+    "precision": 0.897
+   },
+   "agree": {
+    "live_seconds": 7605,
+    "both_live": 7605,
+    "same_state": 0.9315
+   },
+   "mode1_clips": 61
+  },
+  "t56_gt_srh_A": {
+   "mode1": {
+    "GT_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 120,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "SRH_T1b": {
+     "legal_balls": 89,
+     "seen_on_bar": 85,
+     "seen_pct": 0.955,
+     "correct": 83,
+     "correct_pct_of_seen": 0.976,
+     "mismatches": [
+      "14.3: bar 86.0-9.0 vs commentary 85-9",
+      "14.4: bar 86.0-9.0 vs commentary 85-9"
+     ]
+    },
+    "events": {
+     "GT_WICKET": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_SIX": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_FOUR": {
+      "truth": 18,
+      "found": 18,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_MILESTONE": {
+      "truth": 2,
+      "found": 2,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_WICKET": {
+      "truth": 10,
+      "found": 9,
+      "recall": 0.9,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_SIX": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_FOUR": {
+      "truth": 8,
+      "found": 8,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 0.875
+     },
+     "SRH_MILESTONE": {
+      "truth": 0,
+      "found": 0,
+      "recall": 0.0,
+      "extra": 0,
+      "precision": 0.0,
+      "over_exact": 0.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 8,
+     "found": 4,
+     "by_type": {
+      "drop_or_chance": "1/4",
+      "review": "1/2",
+      "review_wide": "2/2"
+     },
+     "overlays": 4,
+     "overlays_unmatched": 0,
+     "missed": [
+      "GT 7.4 drop_or_chance (dropped)",
+      "GT 15.5 review (review)",
+      "GT 18.1 drop_or_chance (dropped)",
+      "SRH 5.3 drop_or_chance (dropped)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 26,
+     "found": 26,
+     "right": 25
+    },
+    "SIX": {
+     "truth": 8,
+     "found": 8,
+     "right": 8
+    },
+    "WICKET": {
+     "truth": 15,
+     "found": 12,
+     "right": 12
+    },
+    "clips": 49,
+    "precision": 0.959
+   },
+   "agree": null,
+   "mode1_clips": 61
+  },
+  "t56_gt_srh_E": {
+   "mode1": {
+    "GT_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 120,
+     "correct_pct_of_seen": 1.0,
+     "mismatches": []
+    },
+    "SRH_T1b": {
+     "legal_balls": 89,
+     "seen_on_bar": 88,
+     "seen_pct": 0.989,
+     "correct": 86,
+     "correct_pct_of_seen": 0.977,
+     "mismatches": [
+      "14.3: bar 86.0-9.0 vs commentary 85-9",
+      "14.4: bar 86.0-9.0 vs commentary 85-9"
+     ]
+    },
+    "events": {
+     "GT_WICKET": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_SIX": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_FOUR": {
+      "truth": 18,
+      "found": 18,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "GT_MILESTONE": {
+      "truth": 2,
+      "found": 2,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_WICKET": {
+      "truth": 10,
+      "found": 9,
+      "recall": 0.9,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_SIX": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_FOUR": {
+      "truth": 8,
+      "found": 8,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "SRH_MILESTONE": {
+      "truth": 0,
+      "found": 0,
+      "recall": 0.0,
+      "extra": 0,
+      "precision": 0.0,
+      "over_exact": 0.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 8,
+     "found": 4,
+     "by_type": {
+      "drop_or_chance": "1/4",
+      "review": "1/2",
+      "review_wide": "2/2"
+     },
+     "overlays": 4,
+     "overlays_unmatched": 0,
+     "missed": [
+      "GT 7.4 drop_or_chance (dropped)",
+      "GT 15.5 review (review)",
+      "GT 18.1 drop_or_chance (dropped)",
+      "SRH 5.3 drop_or_chance (dropped)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 26,
+     "found": 26,
+     "right": 25
+    },
+    "SIX": {
+     "truth": 8,
+     "found": 8,
+     "right": 8
+    },
+    "WICKET": {
+     "truth": 15,
+     "found": 12,
+     "right": 12
+    },
+    "clips": 49,
+    "precision": 0.959
+   },
+   "agree": {
+    "live_seconds": 5826,
+    "both_live": 5826,
+    "same_state": 0.9926
+   },
+   "mode1_clips": 63
+  },
+  "t57_kkr_rcb_A": {
+   "mode1": {
+    "KKR_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 119,
+     "correct_pct_of_seen": 0.992,
+     "mismatches": [
+      "19.6: bar 192.0-4.0 vs commentary 191-4"
+     ]
+    },
+    "RCB_T1b": {
+     "legal_balls": 115,
+     "seen_on_bar": 114,
+     "seen_pct": 0.991,
+     "correct": 11,
+     "correct_pct_of_seen": 0.096,
+     "mismatches": [
+      "0.5: bar 1.0-0.0 vs commentary 0-0",
+      "0.6: bar 2.0-0.0 vs commentary 1-0",
+      "1.1: bar 6.0-0.0 vs commentary 5-0",
+      "1.2: bar 7.0-0.0 vs commentary 6-0",
+      "1.3: bar 8.0-0.0 vs commentary 7-0",
+      "1.4: bar 12.0-0.0 vs commentary 11-0",
+      "1.5: bar 16.0-0.0 vs commentary 15-0",
+      "1.6: bar 20.0-0.0 vs commentary 19-0",
+      "2.1: bar 26.0-0.0 vs commentary 25-0",
+      "2.2: bar 30.0-0.0 vs commentary 29-0"
+     ]
+    },
+    "events": {
+     "KKR_WICKET": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_SIX": {
+      "truth": 8,
+      "found": 8,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_FOUR": {
+      "truth": 19,
+      "found": 19,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_WICKET": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_SIX": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_FOUR": {
+      "truth": 21,
+      "found": 20,
+      "recall": 0.9523809523809523,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_MILESTONE": {
+      "truth": 2,
+      "found": 2,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 7,
+     "found": 6,
+     "by_type": {
+      "drop_or_chance": "2/3",
+      "review": "2/2",
+      "review_wide": "2/2"
+     },
+     "overlays": 6,
+     "overlays_unmatched": 0,
+     "missed": [
+      "RCB 3.5 drop_or_chance (drops)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 40,
+     "found": 34,
+     "right": 33
+    },
+    "SIX": {
+     "truth": 13,
+     "found": 12,
+     "right": 12
+    },
+    "WICKET": {
+     "truth": 8,
+     "found": 5,
+     "right": 5
+    },
+    "clips": 54,
+    "precision": 0.926
+   },
+   "agree": null,
+   "mode1_clips": 82
+  },
+  "t57_kkr_rcb_E": {
+   "mode1": {
+    "KKR_T1b": {
+     "legal_balls": 120,
+     "seen_on_bar": 120,
+     "seen_pct": 1.0,
+     "correct": 119,
+     "correct_pct_of_seen": 0.992,
+     "mismatches": [
+      "19.6: bar 192.0-4.0 vs commentary 191-4"
+     ]
+    },
+    "RCB_T1b": {
+     "legal_balls": 115,
+     "seen_on_bar": 114,
+     "seen_pct": 0.991,
+     "correct": 11,
+     "correct_pct_of_seen": 0.096,
+     "mismatches": [
+      "0.5: bar 1.0-0.0 vs commentary 0-0",
+      "0.6: bar 2.0-0.0 vs commentary 1-0",
+      "1.1: bar 6.0-0.0 vs commentary 5-0",
+      "1.2: bar 7.0-0.0 vs commentary 6-0",
+      "1.3: bar 8.0-0.0 vs commentary 7-0",
+      "1.4: bar 12.0-0.0 vs commentary 11-0",
+      "1.5: bar 16.0-0.0 vs commentary 15-0",
+      "1.6: bar 20.0-0.0 vs commentary 19-0",
+      "2.1: bar 26.0-0.0 vs commentary 25-0",
+      "2.2: bar 30.0-0.0 vs commentary 29-0"
+     ]
+    },
+    "events": {
+     "KKR_WICKET": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_SIX": {
+      "truth": 8,
+      "found": 8,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_FOUR": {
+      "truth": 19,
+      "found": 19,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "KKR_MILESTONE": {
+      "truth": 1,
+      "found": 1,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_WICKET": {
+      "truth": 4,
+      "found": 4,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_SIX": {
+      "truth": 5,
+      "found": 5,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_FOUR": {
+      "truth": 21,
+      "found": 20,
+      "recall": 0.9523809523809523,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     },
+     "RCB_MILESTONE": {
+      "truth": 2,
+      "found": 2,
+      "recall": 1.0,
+      "extra": 0,
+      "precision": 1.0,
+      "over_exact": 1.0
+     }
+    },
+    "T16b_near_miss": {
+     "truth": 7,
+     "found": 6,
+     "by_type": {
+      "drop_or_chance": "2/3",
+      "review": "2/2",
+      "review_wide": "2/2"
+     },
+     "overlays": 6,
+     "overlays_unmatched": 0,
+     "missed": [
+      "RCB 3.5 drop_or_chance (drops)"
+     ]
+    }
+   },
+   "mode2": {
+    "FOUR": {
+     "truth": 40,
+     "found": 33,
+     "right": 31
+    },
+    "SIX": {
+     "truth": 13,
+     "found": 12,
+     "right": 12
+    },
+    "WICKET": {
+     "truth": 8,
+     "found": 5,
+     "right": 5
+    },
+    "clips": 53,
+    "precision": 0.925
+   },
+   "agree": {
+    "live_seconds": 7113,
+    "both_live": 7113,
+    "same_state": 0.9796
+   },
+   "mode1_clips": 82
+  }
+ }
+}

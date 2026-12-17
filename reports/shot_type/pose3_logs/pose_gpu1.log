@@ -1,0 +1,65 @@
+onnxruntime 1.32.0 ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+[0;93m2026-12-14 11:48:12.070663776 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-14 11:48:12.070709257 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+load /root/.cache/rtmlib/hub/checkpoints/rtmpose-l_simcc-body7_pt-body7_420e-256x192-4dba18fc_20230504.onnx with onnxruntime backend
+/tmp/highlight/shot_clips2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  z = torch.from_numpy(np.ascontiguousarray(frames)).to(DEV).permute(0, 3, 1, 2).float() / 255
+rcbmi 0/225 striker found 100% 13s
+rcbmi 25/225 striker found 100% 136s
+rcbmi 50/225 striker found 100% 260s
+rcbmi 75/225 striker found 100% 386s
+rcbmi 100/225 striker found 100% 512s
+rcbmi 125/225 striker found 100% 637s
+rcbmi 200/225 striker found 98% 999s
+POSE rcbmi (225, 42, 17, 3) striker found 0.973 mean kpt score 0.586
+[0;93m2026-12-14 12:06:51.765108550 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-14 12:06:51.765175934 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+load /root/.cache/rtmlib/hub/checkpoints/rtmpose-l_simcc-body7_pt-body7_420e-256x192-4dba18fc_20230504.onnx with onnxruntime backend
+m53_csk_lsg 0/208 striker found 100% 10s
+m53_csk_lsg 25/208 striker found 92% 132s
+m53_csk_lsg 50/208 striker found 96% 258s
+m53_csk_lsg 75/208 striker found 97% 380s
+m53_csk_lsg 100/208 striker found 98% 507s
+m53_csk_lsg 125/208 striker found 98% 633s
+m53_csk_lsg 150/208 striker found 98% 756s
+m53_csk_lsg 175/208 striker found 98% 880s
+m53_csk_lsg 200/208 striker found 99% 1004s
+POSE m53_csk_lsg (208, 42, 17, 3) striker found 0.986 mean kpt score 0.578
+[0;93m2026-12-14 12:24:12.807949412 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-14 12:24:12.808018400 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+load /root/.cache/rtmlib/hub/checkpoints/rtmpose-l_simcc-body7_pt-body7_420e-256x192-4dba18fc_20230504.onnx with onnxruntime backend
+m58_pbks_mi 0/222 striker found 100% 8s
+m58_pbks_mi 25/222 striker found 96% 133s
+m58_pbks_mi 50/222 striker found 98% 263s
+m58_pbks_mi 75/222 striker found 99% 389s
+m58_pbks_mi 100/222 striker found 99% 516s
+m58_pbks_mi 125/222 striker found 98% 639s
+m58_pbks_mi 150/222 striker found 99% 763s
+m58_pbks_mi 175/222 striker found 98% 888s
+m58_pbks_mi 200/222 striker found 98% 1012s
+POSE m58_pbks_mi (222, 42, 17, 3) striker found 0.982 mean kpt score 0.596
+[0;93m2026-12-14 12:42:51.186750418 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-14 12:42:51.186834753 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+load /root/.cache/rtmlib/hub/checkpoints/rtmpose-l_simcc-body7_pt-body7_420e-256x192-4dba18fc_20230504.onnx with onnxruntime backend
+m63_csk_srh 0/186 striker found 100% 10s
+m63_csk_srh 25/186 striker found 100% 135s
+m63_csk_srh 50/186 striker found 100% 258s
+m63_csk_srh 75/186 striker found 97% 376s
+m63_csk_srh 100/186 striker found 98% 501s
+m63_csk_srh 125/186 striker found 98% 622s
+m63_csk_srh 150/186 striker found 99% 747s
+m63_csk_srh 175/186 striker found 99% 869s
+POSE m63_csk_srh (186, 42, 17, 3) striker found 0.989 mean kpt score 0.571
+[0;93m2026-12-14 12:58:10.932348029 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-14 12:58:10.932398900 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+load /root/.cache/rtmlib/hub/checkpoints/rtmpose-l_simcc-body7_pt-body7_420e-256x192-4dba18fc_20230504.onnx with onnxruntime backend
+t57_kkr_rcb 0/212 striker found 100% 9s
+t57_kkr_rcb 25/212 striker found 100% 106s
+t57_kkr_rcb 50/212 striker found 100% 187s
+t57_kkr_rcb 75/212 striker found 99% 269s
+t57_kkr_rcb 100/212 striker found 99% 348s
+t57_kkr_rcb 125/212 striker found 97% 422s
+t57_kkr_rcb 150/212 striker found 97% 501s
+t57_kkr_rcb 175/212 striker found 97% 581s
+t57_kkr_rcb 200/212 striker found 98% 661s
+POSE t57_kkr_rcb (212, 42, 17, 3) striker found 0.976 mean kpt score 0.569

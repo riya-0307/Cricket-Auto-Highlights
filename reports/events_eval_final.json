@@ -1,0 +1,547 @@
+{
+ "summary": {
+  "MI_WICKET": {
+   "truth": 7,
+   "found": 7,
+   "recall": 1.0,
+   "extra": 0,
+   "precision": 1.0,
+   "over_exact": 0.8571428571428571
+  },
+  "MI_SIX": {
+   "truth": 6,
+   "found": 6,
+   "recall": 1.0,
+   "extra": 0,
+   "precision": 1.0,
+   "over_exact": 1.0
+  },
+  "MI_FOUR": {
+   "truth": 12,
+   "found": 12,
+   "recall": 1.0,
+   "extra": 0,
+   "precision": 1.0,
+   "over_exact": 1.0
+  },
+  "MI_MILESTONE": {
+   "truth": 1,
+   "found": 1,
+   "recall": 1.0,
+   "extra": 0,
+   "precision": 1.0,
+   "over_exact": 1.0
+  },
+  "RCB_WICKET": {
+   "truth": 8,
+   "found": 8,
+   "recall": 1.0,
+   "extra": 0,
+   "precision": 1.0,
+   "over_exact": 1.0
+  },
+  "RCB_SIX": {
+   "truth": 9,
+   "found": 9,
+   "recall": 1.0,
+   "extra": 0,
+   "precision": 1.0,
+   "over_exact": 1.0
+  },
+  "RCB_FOUR": {
+   "truth": 9,
+   "found": 9,
+   "recall": 1.0,
+   "extra": 0,
+   "precision": 1.0,
+   "over_exact": 1.0
+  },
+  "RCB_MILESTONE": {
+   "truth": 1,
+   "found": 1,
+   "recall": 1.0,
+   "extra": 0,
+   "precision": 1.0,
+   "over_exact": 1.0
+  }
+ },
+ "rows": [
+  {
+   "team": "MI",
+   "kind": "WICKET",
+   "over": 0.6,
+   "found": true,
+   "sb_over": "1.1",
+   "t_update": 574.0,
+   "batter": "Ryan Rickelton"
+  },
+  {
+   "team": "MI",
+   "kind": "WICKET",
+   "over": 2.5,
+   "found": true,
+   "sb_over": "2.5",
+   "t_update": 1055.0,
+   "batter": "Rohit Sharma"
+  },
+  {
+   "team": "MI",
+   "kind": "WICKET",
+   "over": 2.6,
+   "found": true,
+   "sb_over": "2.6",
+   "t_update": 1193.0,
+   "batter": "Suryakumar Yadav"
+  },
+  {
+   "team": "MI",
+   "kind": "WICKET",
+   "over": 12.3,
+   "found": true,
+   "sb_over": "12.3",
+   "t_update": 4152.0,
+   "batter": "Naman Dhir"
+  },
+  {
+   "team": "MI",
+   "kind": "WICKET",
+   "over": 15.2,
+   "found": true,
+   "sb_over": "15.2",
+   "t_update": 5085.0,
+   "batter": "Will Jacks"
+  },
+  {
+   "team": "MI",
+   "kind": "WICKET",
+   "over": 17.6,
+   "found": true,
+   "sb_over": "17.6",
+   "t_update": 6020.0,
+   "batter": "Tilak Varma"
+  },
+  {
+   "team": "MI",
+   "kind": "WICKET",
+   "over": 18.6,
+   "found": true,
+   "sb_over": "18.6",
+   "t_update": 6437.0,
+   "batter": "Raj Bawa"
+  },
+  {
+   "team": "MI",
+   "kind": "SIX",
+   "over": 1.5,
+   "found": true,
+   "sb_over": "1.5",
+   "t_update": 743.0,
+   "batter": "Rohit Sharma"
+  },
+  {
+   "team": "MI",
+   "kind": "SIX",
+   "over": 1.6,
+   "found": true,
+   "sb_over": "1.6",
+   "t_update": 795.0,
+   "batter": "Rohit Sharma"
+  },
+  {
+   "team": "MI",
+   "kind": "SIX",
+   "over": 8.4,
+   "found": true,
+   "sb_over": "8.4",
+   "t_update": 3041.0,
+   "batter": "Naman Dhir"
+  },
+  {
+   "team": "MI",
+   "kind": "SIX",
+   "over": 10.1,
+   "found": true,
+   "sb_over": "10.1",
+   "t_update": 3565.0,
+   "batter": "Naman Dhir"
+  },
+  {
+   "team": "MI",
+   "kind": "SIX",
+   "over": 11.2,
+   "found": true,
+   "sb_over": "11.2",
+   "t_update": 3884.0,
+   "batter": "Tilak Varma"
+  },
+  {
+   "team": "MI",
+   "kind": "SIX",
+   "over": 13.3,
+   "found": true,
+   "sb_over": "13.3",
+   "t_update": 4489.0,
+   "batter": "Tilak Varma"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 1.2,
+   "found": true,
+   "sb_over": "1.2",
+   "t_update": 646.0,
+   "batter": "Rohit Sharma"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 2.4,
+   "found": true,
+   "sb_over": "2.4",
+   "t_update": 1013.0,
+   "batter": "Rohit Sharma"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 3.5,
+   "found": true,
+   "sb_over": "3.5",
+   "t_update": 1491.0,
+   "batter": "Naman Dhir"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 4.5,
+   "found": true,
+   "sb_over": "4.5",
+   "t_update": 1757.0,
+   "batter": "Naman Dhir"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 5.1,
+   "found": true,
+   "sb_over": "5.1",
+   "t_update": 1891.0,
+   "batter": "Tilak Varma"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 5.3,
+   "found": true,
+   "sb_over": "5.3",
+   "t_update": 1980.0,
+   "batter": "Naman Dhir"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 12.1,
+   "found": true,
+   "sb_over": "12.1",
+   "t_update": 4068.0,
+   "batter": "Naman Dhir"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 12.2,
+   "found": true,
+   "sb_over": "12.2",
+   "t_update": 4107.0,
+   "batter": "Naman Dhir"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 12.6,
+   "found": true,
+   "sb_over": "12.6",
+   "t_update": 4343.0,
+   "batter": "Will Jacks"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 15.6,
+   "found": true,
+   "sb_over": "15.6",
+   "t_update": 5474.0,
+   "batter": "Raj Bawa"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 16.2,
+   "found": true,
+   "sb_over": "16.2",
+   "t_update": 5571.0,
+   "batter": "Tilak Varma"
+  },
+  {
+   "team": "MI",
+   "kind": "FOUR",
+   "over": 17.2,
+   "found": true,
+   "sb_over": "17.2",
+   "t_update": 5875.0,
+   "batter": "Tilak Varma"
+  },
+  {
+   "team": "MI",
+   "kind": "MILESTONE",
+   "over": 16.2,
+   "found": true,
+   "sb_over": "16.2",
+   "t_update": 5571.0,
+   "batter": "Tilak Varma"
+  },
+  {
+   "team": "RCB",
+   "kind": "WICKET",
+   "over": 0.4,
+   "found": true,
+   "sb_over": "0.4",
+   "t_update": 7915.0,
+   "batter": "Virat Kohli"
+  },
+  {
+   "team": "RCB",
+   "kind": "WICKET",
+   "over": 2.6,
+   "found": true,
+   "sb_over": "2.6",
+   "t_update": 8598.0,
+   "batter": "Devdutt Padikkal"
+  },
+  {
+   "team": "RCB",
+   "kind": "WICKET",
+   "over": 5.1,
+   "found": true,
+   "sb_over": "5.1",
+   "t_update": 9298.0,
+   "batter": "Rajat Patidar"
+  },
+  {
+   "team": "RCB",
+   "kind": "WICKET",
+   "over": 12.1,
+   "found": true,
+   "sb_over": "12.1",
+   "t_update": 11570.0,
+   "batter": "Jacob Bethell"
+  },
+  {
+   "team": "RCB",
+   "kind": "WICKET",
+   "over": 15.5,
+   "found": true,
+   "sb_over": "15.5",
+   "t_update": 13014.0,
+   "batter": "Jitesh Sharma"
+  },
+  {
+   "team": "RCB",
+   "kind": "WICKET",
+   "over": 15.6,
+   "found": true,
+   "sb_over": "15.6",
+   "t_update": 13148.0,
+   "batter": "Tim David"
+  },
+  {
+   "team": "RCB",
+   "kind": "WICKET",
+   "over": 17.6,
+   "found": true,
+   "sb_over": "17.6",
+   "t_update": 14144.0,
+   "batter": "Krunal Pandya"
+  },
+  {
+   "team": "RCB",
+   "kind": "WICKET",
+   "over": 19.3,
+   "found": true,
+   "sb_over": "19.3",
+   "t_update": 14950.0,
+   "batter": "Romario Shepherd"
+  },
+  {
+   "team": "RCB",
+   "kind": "SIX",
+   "over": 2.5,
+   "found": true,
+   "sb_over": "2.5",
+   "t_update": 8540.0,
+   "batter": "Devdutt Padikkal"
+  },
+  {
+   "team": "RCB",
+   "kind": "SIX",
+   "over": 5.4,
+   "found": true,
+   "sb_over": "5.4",
+   "t_update": 9522.0,
+   "batter": "Krunal Pandya"
+  },
+  {
+   "team": "RCB",
+   "kind": "SIX",
+   "over": 11.2,
+   "found": true,
+   "sb_over": "11.2",
+   "t_update": 11370.0,
+   "batter": "Krunal Pandya"
+  },
+  {
+   "team": "RCB",
+   "kind": "SIX",
+   "over": 13.3,
+   "found": true,
+   "sb_over": "13.3",
+   "t_update": 12021.0,
+   "batter": "Jitesh Sharma"
+  },
+  {
+   "team": "RCB",
+   "kind": "SIX",
+   "over": 15.1,
+   "found": true,
+   "sb_over": "15.1",
+   "t_update": 12837.0,
+   "batter": "Krunal Pandya"
+  },
+  {
+   "team": "RCB",
+   "kind": "SIX",
+   "over": 15.4,
+   "found": true,
+   "sb_over": "15.4",
+   "t_update": 12963.0,
+   "batter": "Jitesh Sharma"
+  },
+  {
+   "team": "RCB",
+   "kind": "SIX",
+   "over": 17.3,
+   "found": true,
+   "sb_over": "17.3",
+   "t_update": 13909.0,
+   "batter": "Krunal Pandya"
+  },
+  {
+   "team": "RCB",
+   "kind": "SIX",
+   "over": 17.5,
+   "found": true,
+   "sb_over": "17.5",
+   "t_update": 14004.0,
+   "batter": "Krunal Pandya"
+  },
+  {
+   "team": "RCB",
+   "kind": "SIX",
+   "over": 19.4,
+   "found": true,
+   "sb_over": "19.4",
+   "t_update": 15082.0,
+   "batter": "Bhuvneshwar Kumar"
+  },
+  {
+   "team": "RCB",
+   "kind": "FOUR",
+   "over": 0.1,
+   "found": true,
+   "sb_over": "0.1",
+   "t_update": 7747.0,
+   "batter": "Jacob Bethell"
+  },
+  {
+   "team": "RCB",
+   "kind": "FOUR",
+   "over": 0.2,
+   "found": true,
+   "sb_over": "0.2",
+   "t_update": 7780.0,
+   "batter": "Jacob Bethell"
+  },
+  {
+   "team": "RCB",
+   "kind": "FOUR",
+   "over": 0.6,
+   "found": true,
+   "sb_over": "0.6",
+   "t_update": 8044.0,
+   "batter": "Devdutt Padikkal"
+  },
+  {
+   "team": "RCB",
+   "kind": "FOUR",
+   "over": 4.3,
+   "found": true,
+   "sb_over": "4.3",
+   "t_update": 9090.0,
+   "batter": "Rajat Patidar"
+  },
+  {
+   "team": "RCB",
+   "kind": "FOUR",
+   "over": 8.4,
+   "found": true,
+   "sb_over": "8.4",
+   "t_update": 10409.0,
+   "batter": "Krunal Pandya"
+  },
+  {
+   "team": "RCB",
+   "kind": "FOUR",
+   "over": 9.4,
+   "found": true,
+   "sb_over": "9.4",
+   "t_update": 10800.0,
+   "batter": "Krunal Pandya"
+  },
+  {
+   "team": "RCB",
+   "kind": "FOUR",
+   "over": 10.2,
+   "found": true,
+   "sb_over": "10.2",
+   "t_update": 11085.0,
+   "batter": "Krunal Pandya"
+  },
+  {
+   "team": "RCB",
+   "kind": "FOUR",
+   "over": 13.5,
+   "found": true,
+   "sb_over": "13.5",
+   "t_update": 12140.0,
+   "batter": "Krunal Pandya"
+  },
+  {
+   "team": "RCB",
+   "kind": "FOUR",
+   "over": 14.1,
+   "found": true,
+   "sb_over": "14.1",
+   "t_update": 12546.0,
+   "batter": "Jitesh Sharma"
+  },
+  {
+   "team": "RCB",
+   "kind": "MILESTONE",
+   "over": 14.5,
+   "found": true,
+   "sb_over": "14.5",
+   "t_update": 12728.0,
+   "batter": "Krunal Pandya"
+  }
+ ]
+}

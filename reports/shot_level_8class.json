@@ -1,0 +1,32 @@
+{
+ "frame": {
+  "shots": 309,
+  "acc12": 0.689,
+  "acc8": 0.761,
+  "per_class8": {
+   "Animations": "1.00 (n=6)",
+   "Batsman Stroke": "0.55 (n=20)",
+   "Bowler Runup": "0.52 (n=50)",
+   "Crowd": "0.36 (n=14)",
+   "Ground": "0.71 (n=38)",
+   "Miscellaneous": "0.00 (n=2)",
+   "Player Close-Up": "0.89 (n=171)",
+   "Umpire": "1.00 (n=8)"
+  }
+ },
+ "gru": {
+  "shots": 309,
+  "acc12": 0.689,
+  "acc8": 0.796,
+  "per_class8": {
+   "Animations": "1.00 (n=6)",
+   "Batsman Stroke": "0.70 (n=20)",
+   "Bowler Runup": "0.58 (n=50)",
+   "Crowd": "0.43 (n=14)",
+   "Ground": "0.76 (n=38)",
+   "Miscellaneous": "0.00 (n=2)",
+   "Player Close-Up": "0.90 (n=171)",
+   "Umpire": "1.00 (n=8)"
+  }
+ }
+}

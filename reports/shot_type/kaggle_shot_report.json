@@ -1,0 +1,468 @@
+{
+ "val": {
+  "s0": {
+   "shot": {
+    "n": 238,
+    "acc": 0.353,
+    "majority_baseline": 0.261,
+    "macro_f1": 0.347
+   },
+   "length": {
+    "n": 318,
+    "acc": 0.296,
+    "majority_baseline": 0.377,
+    "macro_f1": 0.218
+   },
+   "bowl_type": {
+    "n": 400,
+    "acc": 0.938,
+    "majority_baseline": 0.8,
+    "macro_f1": 0.894
+   },
+   "slower": {
+    "n": 320,
+    "acc": 0.725,
+    "majority_baseline": 0.919,
+    "macro_f1": 0.495
+   }
+  },
+  "s0_kkrgt": {
+   "shot": {
+    "n": 128,
+    "acc": 0.266,
+    "majority_baseline": 0.273,
+    "macro_f1": 0.261
+   },
+   "length": {
+    "n": 151,
+    "acc": 0.298,
+    "majority_baseline": 0.464,
+    "macro_f1": 0.232
+   },
+   "bowl_type": {
+    "n": 198,
+    "acc": 0.874,
+    "majority_baseline": 0.596,
+    "macro_f1": 0.863
+   },
+   "slower": {
+    "n": 118,
+    "acc": 0.619,
+    "majority_baseline": 0.856,
+    "macro_f1": 0.48
+   }
+  },
+  "s1": {
+   "shot": {
+    "n": 238,
+    "acc": 0.332,
+    "majority_baseline": 0.261,
+    "macro_f1": 0.306
+   },
+   "length": {
+    "n": 318,
+    "acc": 0.252,
+    "majority_baseline": 0.377,
+    "macro_f1": 0.155
+   },
+   "bowl_type": {
+    "n": 400,
+    "acc": 0.97,
+    "majority_baseline": 0.8,
+    "macro_f1": 0.953
+   },
+   "slower": {
+    "n": 320,
+    "acc": 0.762,
+    "majority_baseline": 0.919,
+    "macro_f1": 0.499
+   }
+  },
+  "s1_kkrgt": {
+   "shot": {
+    "n": 128,
+    "acc": 0.242,
+    "majority_baseline": 0.273,
+    "macro_f1": 0.195
+   },
+   "length": {
+    "n": 151,
+    "acc": 0.205,
+    "majority_baseline": 0.464,
+    "macro_f1": 0.145
+   },
+   "bowl_type": {
+    "n": 198,
+    "acc": 0.939,
+    "majority_baseline": 0.596,
+    "macro_f1": 0.937
+   },
+   "slower": {
+    "n": 118,
+    "acc": 0.669,
+    "majority_baseline": 0.856,
+    "macro_f1": 0.482
+   }
+  },
+  "s2": {
+   "shot": {
+    "n": 238,
+    "acc": 0.34,
+    "majority_baseline": 0.261,
+    "macro_f1": 0.311
+   },
+   "length": {
+    "n": 318,
+    "acc": 0.267,
+    "majority_baseline": 0.377,
+    "macro_f1": 0.205
+   },
+   "bowl_type": {
+    "n": 400,
+    "acc": 0.975,
+    "majority_baseline": 0.8,
+    "macro_f1": 0.961
+   },
+   "slower": {
+    "n": 320,
+    "acc": 0.762,
+    "majority_baseline": 0.919,
+    "macro_f1": 0.542
+   }
+  },
+  "s2_kkrgt": {
+   "shot": {
+    "n": 128,
+    "acc": 0.297,
+    "majority_baseline": 0.273,
+    "macro_f1": 0.3
+   },
+   "length": {
+    "n": 151,
+    "acc": 0.232,
+    "majority_baseline": 0.464,
+    "macro_f1": 0.148
+   },
+   "bowl_type": {
+    "n": 198,
+    "acc": 0.955,
+    "majority_baseline": 0.596,
+    "macro_f1": 0.953
+   },
+   "slower": {
+    "n": 118,
+    "acc": 0.636,
+    "majority_baseline": 0.856,
+    "macro_f1": 0.525
+   }
+  }
+ },
+ "lomo": {
+  "kkrgt": {
+   "shot": {
+    "n": 128,
+    "acc": 0.211,
+    "majority_baseline": 0.273,
+    "macro_f1": 0.205
+   },
+   "length": {
+    "n": 151,
+    "acc": 0.265,
+    "majority_baseline": 0.464,
+    "macro_f1": 0.217
+   },
+   "bowl_type": {
+    "n": 198,
+    "acc": 0.924,
+    "majority_baseline": 0.596,
+    "macro_f1": 0.92
+   },
+   "slower": {
+    "n": 118,
+    "acc": 0.593,
+    "majority_baseline": 0.856,
+    "macro_f1": 0.475
+   }
+  },
+  "rcbmi": {
+   "shot": {
+    "n": 149,
+    "acc": 0.436,
+    "majority_baseline": 0.329,
+    "macro_f1": 0.414
+   },
+   "length": {
+    "n": 124,
+    "acc": 0.363,
+    "majority_baseline": 0.492,
+    "macro_f1": 0.175
+   },
+   "bowl_type": {
+    "n": 225,
+    "acc": 0.987,
+    "majority_baseline": 0.747,
+    "macro_f1": 0.982
+   },
+   "slower": {
+    "n": 168,
+    "acc": 0.845,
+    "majority_baseline": 0.917,
+    "macro_f1": 0.524
+   }
+  },
+  "m52_gt_srh": {
+   "shot": {
+    "n": 116,
+    "acc": 0.379,
+    "majority_baseline": 0.259,
+    "macro_f1": 0.359
+   },
+   "length": {
+    "n": 100,
+    "acc": 0.31,
+    "majority_baseline": 0.33,
+    "macro_f1": 0.154
+   },
+   "bowl_type": {
+    "n": 192,
+    "acc": 0.974,
+    "majority_baseline": 0.578,
+    "macro_f1": 0.973
+   },
+   "slower": {
+    "n": 111,
+    "acc": 0.964,
+    "majority_baseline": 0.955,
+    "macro_f1": 0.741
+   }
+  },
+  "m53_csk_lsg": {
+   "shot": {
+    "n": 130,
+    "acc": 0.385,
+    "majority_baseline": 0.246,
+    "macro_f1": 0.299
+   },
+   "length": {
+    "n": 152,
+    "acc": 0.395,
+    "majority_baseline": 0.434,
+    "macro_f1": 0.198
+   },
+   "bowl_type": {
+    "n": 208,
+    "acc": 0.981,
+    "majority_baseline": 0.611,
+    "macro_f1": 0.98
+   },
+   "slower": {
+    "n": 127,
+    "acc": 0.843,
+    "majority_baseline": 0.913,
+    "macro_f1": 0.54
+   }
+  },
+  "m55_pbks_dc": {
+   "shot": {
+    "n": 110,
+    "acc": 0.382,
+    "majority_baseline": 0.264,
+    "macro_f1": 0.317
+   },
+   "length": {
+    "n": 167,
+    "acc": 0.335,
+    "majority_baseline": 0.407,
+    "macro_f1": 0.204
+   },
+   "bowl_type": {
+    "n": 202,
+    "acc": 1.0,
+    "majority_baseline": 1.0,
+    "macro_f1": 1.0
+   },
+   "slower": {
+    "n": 202,
+    "acc": 0.807,
+    "majority_baseline": 0.955,
+    "macro_f1": 0.471
+   }
+  },
+  "m58_pbks_mi": {
+   "shot": {
+    "n": 146,
+    "acc": 0.39,
+    "majority_baseline": 0.26,
+    "macro_f1": 0.357
+   },
+   "length": {
+    "n": 156,
+    "acc": 0.333,
+    "majority_baseline": 0.378,
+    "macro_f1": 0.172
+   },
+   "bowl_type": {
+    "n": 222,
+    "acc": 0.986,
+    "majority_baseline": 0.811,
+    "macro_f1": 0.977
+   },
+   "slower": {
+    "n": 180,
+    "acc": 0.844,
+    "majority_baseline": 0.883,
+    "macro_f1": 0.458
+   }
+  },
+  "m59_lsg_csk": {
+   "shot": {
+    "n": 127,
+    "acc": 0.425,
+    "majority_baseline": 0.252,
+    "macro_f1": 0.37
+   },
+   "length": {
+    "n": 126,
+    "acc": 0.492,
+    "majority_baseline": 0.571,
+    "macro_f1": 0.227
+   },
+   "bowl_type": {
+    "n": 184,
+    "acc": 1.0,
+    "majority_baseline": 0.783,
+    "macro_f1": 1.0
+   },
+   "slower": {
+    "n": 144,
+    "acc": 0.792,
+    "majority_baseline": 0.958,
+    "macro_f1": 0.524
+   }
+  },
+  "m63_csk_srh": {
+   "shot": {
+    "n": 120,
+    "acc": 0.433,
+    "majority_baseline": 0.242,
+    "macro_f1": 0.382
+   },
+   "length": {
+    "n": 116,
+    "acc": 0.388,
+    "majority_baseline": 0.448,
+    "macro_f1": 0.229
+   },
+   "bowl_type": {
+    "n": 186,
+    "acc": 0.882,
+    "majority_baseline": 0.758,
+    "macro_f1": 0.858
+   },
+   "slower": {
+    "n": 141,
+    "acc": 0.787,
+    "majority_baseline": 0.816,
+    "macro_f1": 0.544
+   }
+  },
+  "t56_gt_srh": {
+   "shot": {
+    "n": 96,
+    "acc": 0.354,
+    "majority_baseline": 0.25,
+    "macro_f1": 0.317
+   },
+   "length": {
+    "n": 122,
+    "acc": 0.328,
+    "majority_baseline": 0.385,
+    "macro_f1": 0.219
+   },
+   "bowl_type": {
+    "n": 174,
+    "acc": 0.983,
+    "majority_baseline": 0.925,
+    "macro_f1": 0.944
+   },
+   "slower": {
+    "n": 161,
+    "acc": 0.863,
+    "majority_baseline": 0.981,
+    "macro_f1": 0.505
+   }
+  },
+  "t57_kkr_rcb": {
+   "shot": {
+    "n": 139,
+    "acc": 0.453,
+    "majority_baseline": 0.302,
+    "macro_f1": 0.37
+   },
+   "length": {
+    "n": 131,
+    "acc": 0.351,
+    "majority_baseline": 0.405,
+    "macro_f1": 0.25
+   },
+   "bowl_type": {
+    "n": 212,
+    "acc": 0.976,
+    "majority_baseline": 0.717,
+    "macro_f1": 0.97
+   },
+   "slower": {
+    "n": 152,
+    "acc": 0.803,
+    "majority_baseline": 0.868,
+    "macro_f1": 0.445
+   }
+  }
+ },
+ "summary": {
+  "val": {
+   "shot": {
+    "acc": 0.342,
+    "majority_baseline": 0.261,
+    "macro_f1": 0.321
+   },
+   "length": {
+    "acc": 0.272,
+    "majority_baseline": 0.377,
+    "macro_f1": 0.193
+   },
+   "bowl_type": {
+    "acc": 0.961,
+    "majority_baseline": 0.8,
+    "macro_f1": 0.936
+   },
+   "slower": {
+    "acc": 0.75,
+    "majority_baseline": 0.919,
+    "macro_f1": 0.512
+   }
+  },
+  "lomo": {
+   "shot": {
+    "acc": 0.385,
+    "majority_baseline": 0.268,
+    "macro_f1": 0.339
+   },
+   "length": {
+    "acc": 0.356,
+    "majority_baseline": 0.431,
+    "macro_f1": 0.204
+   },
+   "bowl_type": {
+    "acc": 0.969,
+    "majority_baseline": 0.753,
+    "macro_f1": 0.96
+   },
+   "slower": {
+    "acc": 0.814,
+    "majority_baseline": 0.91,
+    "macro_f1": 0.523
+   }
+  }
+ }
+}

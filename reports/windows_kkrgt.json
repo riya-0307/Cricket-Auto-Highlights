@@ -1,0 +1,463 @@
+{
+ "summary": {
+  "WICKET": "3/3",
+  "SIX": "29/29",
+  "FOUR": "34/34",
+  "MILESTONE": "1/1",
+  "NEAR_MISS": "4/6",
+  "false_events": 1,
+  "precision": 0.985,
+  "empty_windows": "1/1 produced no clip"
+ },
+ "windows": [
+  {
+   "window": 0,
+   "start": 524,
+   "events_truth": 1,
+   "found": {
+    "SIX": [
+     1,
+     1
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 1,
+   "clips": 2,
+   "empty_ok": null
+  },
+  {
+   "window": 1,
+   "start": 717,
+   "events_truth": 2,
+   "found": {
+    "FOUR": [
+     1,
+     1
+    ],
+    "SIX": [
+     1,
+     1
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 2,
+   "clips": 2,
+   "empty_ok": null
+  },
+  {
+   "window": 2,
+   "start": 956,
+   "events_truth": 5,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     3,
+     3
+    ]
+   },
+   "near_miss": [
+    1,
+    1
+   ],
+   "false_events": [],
+   "window_events": 5,
+   "clips": 7,
+   "empty_ok": null
+  },
+  {
+   "window": 3,
+   "start": 1060,
+   "events_truth": 4,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     2,
+     2
+    ]
+   },
+   "near_miss": [
+    1,
+    1
+   ],
+   "false_events": [],
+   "window_events": 4,
+   "clips": 6,
+   "empty_ok": null
+  },
+  {
+   "window": 4,
+   "start": 2946,
+   "events_truth": 2,
+   "found": {
+    "SIX": [
+     2,
+     2
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 2,
+   "clips": 2,
+   "empty_ok": null
+  },
+  {
+   "window": 5,
+   "start": 4265,
+   "events_truth": 5,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     3,
+     3
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 5,
+   "clips": 5,
+   "empty_ok": null
+  },
+  {
+   "window": 6,
+   "start": 4684,
+   "events_truth": 4,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     2,
+     2
+    ]
+   },
+   "near_miss": [
+    1,
+    1
+   ],
+   "false_events": [],
+   "window_events": 4,
+   "clips": 5,
+   "empty_ok": null
+  },
+  {
+   "window": 7,
+   "start": 6406,
+   "events_truth": 6,
+   "found": {
+    "FOUR": [
+     3,
+     3
+    ],
+    "MILESTONE": [
+     1,
+     1
+    ],
+    "SIX": [
+     2,
+     2
+    ]
+   },
+   "near_miss": [
+    0,
+    1
+   ],
+   "false_events": [],
+   "window_events": 6,
+   "clips": 7,
+   "empty_ok": null
+  },
+  {
+   "window": 8,
+   "start": 8070,
+   "events_truth": 4,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     2,
+     2
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 5,
+   "clips": 5,
+   "empty_ok": null
+  },
+  {
+   "window": 9,
+   "start": 8100,
+   "events_truth": 4,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     2,
+     2
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [
+    "GT 0.6 FOUR"
+   ],
+   "window_events": 5,
+   "clips": 5,
+   "empty_ok": null
+  },
+  {
+   "window": 10,
+   "start": 8983,
+   "events_truth": 2,
+   "found": {
+    "FOUR": [
+     1,
+     1
+    ],
+    "WICKET": [
+     1,
+     1
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 2,
+   "clips": 1,
+   "empty_ok": null
+  },
+  {
+   "window": 11,
+   "start": 9407,
+   "events_truth": 0,
+   "found": {},
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 0,
+   "clips": 0,
+   "empty_ok": true
+  },
+  {
+   "window": 12,
+   "start": 10703,
+   "events_truth": 4,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     2,
+     2
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 4,
+   "clips": 4,
+   "empty_ok": null
+  },
+  {
+   "window": 13,
+   "start": 10706,
+   "events_truth": 3,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     1,
+     1
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 4,
+   "clips": 4,
+   "empty_ok": null
+  },
+  {
+   "window": 14,
+   "start": 11877,
+   "events_truth": 3,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     1,
+     1
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 3,
+   "clips": 3,
+   "empty_ok": null
+  },
+  {
+   "window": 15,
+   "start": 11913,
+   "events_truth": 3,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     1,
+     1
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 3,
+   "clips": 3,
+   "empty_ok": null
+  },
+  {
+   "window": 16,
+   "start": 12495,
+   "events_truth": 6,
+   "found": {
+    "FOUR": [
+     4,
+     4
+    ],
+    "SIX": [
+     2,
+     2
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 6,
+   "clips": 6,
+   "empty_ok": null
+  },
+  {
+   "window": 17,
+   "start": 12576,
+   "events_truth": 4,
+   "found": {
+    "FOUR": [
+     3,
+     3
+    ],
+    "SIX": [
+     1,
+     1
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 4,
+   "clips": 4,
+   "empty_ok": null
+  },
+  {
+   "window": 18,
+   "start": 13270,
+   "events_truth": 1,
+   "found": {
+    "WICKET": [
+     1,
+     1
+    ]
+   },
+   "near_miss": [
+    0,
+    0
+   ],
+   "false_events": [],
+   "window_events": 1,
+   "clips": 1,
+   "empty_ok": null
+  },
+  {
+   "window": 19,
+   "start": 13583,
+   "events_truth": 4,
+   "found": {
+    "FOUR": [
+     2,
+     2
+    ],
+    "SIX": [
+     1,
+     1
+    ],
+    "WICKET": [
+     1,
+     1
+    ]
+   },
+   "near_miss": [
+    1,
+    2
+   ],
+   "false_events": [],
+   "window_events": 4,
+   "clips": 4,
+   "empty_ok": null
+  }
+ ]
+}

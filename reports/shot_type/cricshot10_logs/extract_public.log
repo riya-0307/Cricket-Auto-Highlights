@@ -1,0 +1,45 @@
+Downloading: "https://download.pytorch.org/models/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth" to /root/.cache/torch/hub/checkpoints/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth
+  0%|          | 0.00/74.2M [00:00<?, ?B/s]  8%|▊         | 6.12M/74.2M [00:00<00:01, 64.1MB/s] 35%|███▌      | 26.2M/74.2M [00:00<00:00, 150MB/s]  66%|██████▌   | 49.0M/74.2M [00:00<00:00, 190MB/s] 97%|█████████▋| 71.9M/74.2M [00:00<00:00, 210MB/s]100%|██████████| 74.2M/74.2M [00:00<00:00, 189MB/s]
+Downloading: "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip" to /root/.cache/rtmlib/hub/checkpoints/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip
+  0%|          | 0.00/48.4M [00:00<?, ?B/s]  0%|          | 56.0k/48.4M [00:00<01:34, 537kB/s]  1%|          | 344k/48.4M [00:00<00:26, 1.91MB/s]  1%|▏         | 736k/48.4M [00:00<00:17, 2.84MB/s]  2%|▏         | 1.19M/48.4M [00:00<00:13, 3.65MB/s]  4%|▎         | 1.70M/48.4M [00:00<00:11, 4.26MB/s]  5%|▍         | 2.27M/48.4M [00:00<00:10, 4.72MB/s]  6%|▌         | 2.91M/48.4M [00:00<00:08, 5.33MB/s]  7%|▋         | 3.55M/48.4M [00:00<00:08, 5.76MB/s]  9%|▊         | 4.23M/48.4M [00:00<00:07, 6.09MB/s] 10%|█         | 4.94M/48.4M [00:01<00:07, 6.45MB/s] 12%|█▏        | 5.58M/48.4M [00:01<00:06, 6.52MB/s] 13%|█▎        | 6.30M/48.4M [00:01<00:06, 6.64MB/s] 15%|█▍        | 7.05M/48.4M [00:01<00:06, 6.76MB/s] 16%|█▌        | 7.80M/48.4M [00:01<00:06, 6.82MB/s] 18%|█▊        | 8.55M/48.4M [00:01<00:06, 6.87MB/s] 19%|█▉        | 9.30M/48.4M [00:01<00:05, 7.00MB/s] 21%|██        | 10.0M/48.4M [00:01<00:05, 7.19MB/s] 22%|██▏       | 10.7M/48.4M [00:01<00:05, 7.12MB/s] 24%|██▎       | 11.4M/48.4M [00:01<00:05, 7.07MB/s] 25%|██▍       | 12.1M/48.4M [00:02<00:05, 7.01MB/s] 27%|██▋       | 12.8M/48.4M [00:02<00:05, 7.30MB/s] 28%|██▊       | 13.5M/48.4M [00:02<00:05, 7.25MB/s] 29%|██▉       | 14.2M/48.4M [00:02<00:04, 7.19MB/s] 31%|███       | 15.0M/48.4M [00:02<00:04, 7.14MB/s] 32%|███▏      | 15.7M/48.4M [00:02<00:04, 7.14MB/s] 34%|███▍      | 16.5M/48.4M [00:02<00:04, 7.18MB/s] 36%|███▌      | 17.2M/48.4M [00:02<00:04, 7.18MB/s] 37%|███▋      | 18.0M/48.4M [00:02<00:04, 7.20MB/s] 39%|███▊      | 18.7M/48.4M [00:03<00:04, 7.30MB/s] 40%|████      | 19.4M/48.4M [00:03<00:04, 7.21MB/s] 41%|████▏     | 20.1M/48.4M [00:03<00:04, 7.17MB/s] 43%|████▎     | 20.8M/48.4M [00:03<00:04, 7.17MB/s] 45%|████▍     | 21.6M/48.4M [00:03<00:03, 7.19MB/s] 46%|████▌     | 22.3M/48.4M [00:03<00:03, 7.21MB/s] 48%|████▊     | 23.1M/48.4M [00:03<00:03, 7.08MB/s] 49%|████▉     | 24.0M/48.4M [00:03<00:03, 7.25MB/s] 51%|█████     | 24.7M/48.4M [00:03<00:03, 7.26MB/s] 53%|█████▎    | 25.5M/48.4M [00:04<00:03, 7.27MB/s] 54%|█████▍    | 26.3M/48.4M [00:04<00:03, 7.60MB/s] 56%|█████▌    | 27.0M/48.4M [00:04<00:03, 7.47MB/s] 57%|█████▋    | 27.7M/48.4M [00:04<00:02, 7.32MB/s] 59%|█████▊    | 28.4M/48.4M [00:04<00:02, 7.26MB/s] 60%|██████    | 29.1M/48.4M [00:04<00:02, 7.21MB/s] 62%|██████▏   | 29.9M/48.4M [00:04<00:02, 7.29MB/s] 63%|██████▎   | 30.7M/48.4M [00:04<00:02, 7.30MB/s] 65%|██████▍   | 31.4M/48.4M [00:04<00:02, 7.09MB/s] 66%|██████▋   | 32.1M/48.4M [00:04<00:02, 7.08MB/s] 68%|██████▊   | 32.9M/48.4M [00:05<00:02, 7.12MB/s] 70%|██████▉   | 33.7M/48.4M [00:05<00:02, 7.33MB/s] 71%|███████   | 34.5M/48.4M [00:05<00:02, 7.32MB/s] 73%|███████▎  | 35.3M/48.4M [00:05<00:01, 7.37MB/s] 74%|███████▍  | 36.0M/48.4M [00:05<00:01, 7.35MB/s] 76%|███████▌  | 36.8M/48.4M [00:05<00:01, 7.32MB/s] 78%|███████▊  | 37.5M/48.4M [00:05<00:01, 7.31MB/s] 79%|███████▉  | 38.4M/48.4M [00:05<00:01, 7.37MB/s] 81%|████████  | 39.1M/48.4M [00:05<00:01, 7.33MB/s] 82%|████████▏ | 39.9M/48.4M [00:06<00:01, 7.32MB/s] 84%|████████▍ | 40.6M/48.4M [00:06<00:01, 7.32MB/s] 85%|████████▌ | 41.4M/48.4M [00:06<00:01, 7.32MB/s] 87%|████████▋ | 42.2M/48.4M [00:06<00:00, 7.33MB/s] 89%|████████▉ | 43.0M/48.4M [00:06<00:00, 7.50MB/s] 90%|█████████ | 43.8M/48.4M [00:06<00:00, 7.49MB/s] 92%|█████████▏| 44.5M/48.4M [00:06<00:00, 7.49MB/s] 94%|█████████▎| 45.4M/48.4M [00:06<00:00, 7.47MB/s] 95%|█████████▌| 46.2M/48.4M [00:06<00:00, 7.53MB/s] 97%|█████████▋| 46.9M/48.4M [00:07<00:00, 7.52MB/s] 98%|█████████▊| 47.7M/48.4M [00:07<00:00, 7.53MB/s]100%|██████████| 48.4M/48.4M [00:07<00:00, 6.98MB/s]
+[0;93m2026-12-11 13:29:56.337168409 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-11 13:29:56.337211748 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+load /root/.cache/rtmlib/hub/checkpoints/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.onnx with onnxruntime backend
+public 0/3500 person found 0% 4s
+/tmp/highlight/shot_clips2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  z = torch.from_numpy(np.ascontiguousarray(frames)).to(DEV).permute(0, 3, 1, 2).float() / 255
+public 100/3500 person found 50% 171s
+public 200/3500 person found 50% 324s
+public 300/3500 person found 49% 493s
+public 400/3500 person found 49% 646s
+public 500/3500 person found 49% 815s
+public 600/3500 person found 41% 912s
+public 700/3500 person found 46% 1079s
+public 800/3500 person found 46% 1218s
+public 900/3500 person found 44% 1350s
+public 1000/3500 person found 50% 1571s
+public 1100/3500 person found 45% 1666s
+public 1200/3500 person found 48% 1828s
+public 1300/3500 person found 48% 1966s
+public 1400/3500 person found 46% 2088s
+public 1500/3500 person found 50% 2271s
+public 1600/3500 person found 47% 2366s
+public 1700/3500 person found 48% 2528s
+public 1800/3500 person found 48% 2667s
+public 1900/3500 person found 47% 2799s
+public 2000/3500 person found 49% 3013s
+public 2100/3500 person found 47% 3108s
+public 2200/3500 person found 48% 3269s
+public 2300/3500 person found 48% 3405s
+public 2400/3500 person found 47% 3525s
+public 2500/3500 person found 49% 3708s
+public 2600/3500 person found 48% 3803s
+public 2700/3500 person found 49% 3991s
+public 2800/3500 person found 49% 4144s
+public 2900/3500 person found 48% 4266s
+public 3000/3500 person found 50% 4460s
+public 3100/3500 person found 50% 4610s
+public 3200/3500 person found 50% 4749s
+public 3300/3500 person found 49% 4896s
+public 3400/3500 person found 49% 5038s
+saved /kaggle/working/cricshot_pose.npz (3500, 42, 17, 3) found 50% {np.str_('CUT'): np.int64(700), np.str_('DEFENCE'): np.int64(350), np.str_('DRIVE'): np.int64(700), np.str_('FLICK'): np.int64(350), np.str_('LOFT'): np.int64(350), np.str_('PULL'): np.int64(700), np.str_('SWEEP'): np.int64(350)}

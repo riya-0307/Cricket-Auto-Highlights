@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cricket Highlights</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface-1: #ffffff; --surface-2: #f0f0ee; --line: #e2e2df;
+  --text-primary: #191919; --text-secondary: #666666; --text-tertiary: #8a8a8a;
+  --accent: #257de0; --accent-ink: #ffffff;
+  --series-1: #257de0; --series-2: #f47230;          /* team 1 / team 2 (reference palette slots 1-2) */
+  --grid: #ececea;
+  --good: #0aac23; --critical: #dc3c3d; --warning: #fbb315;
+  --m-wicket: #fde3e3; --m-wicket-ink: #a21f20; --m-six: #e4e9fd; --m-six-ink: #3a2fa8;
+  --m-four: #dff3ea; --m-four-ink: #106b3f; --m-other: #efefed; --m-other-ink: #555;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111111; --surface-1: #191919; --surface-2: #222222; --line: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --text-tertiary: #777;
+    --accent: #338ced; --series-1: #338ced; --series-2: #e76624; --grid: #2a2a2a;
+    --m-wicket: #3a1d1d; --m-wicket-ink: #ff9b9b; --m-six: #24264a; --m-six-ink: #b9b4ff;
+    --m-four: #173326; --m-four-ink: #8fe0b3; --m-other: #262626; --m-other-ink: #bbb;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text-primary); }
+header { padding: 18px 28px; display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); background: var(--surface-1); }
+header h1 { font-size: 20px; margin: 0; }
+header span { color: var(--text-secondary); font-size: 14px; }
+main { max-width: 1280px; margin: 0 auto; padding: 22px 28px 60px; display: grid; gap: 22px; }
+.card { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+.card h2 { font-size: 16px; margin: 0 0 14px; }
+.muted { color: var(--text-secondary); }
+.small { font-size: 13px; }
+button, .btn { font: inherit; border: 0; border-radius: 8px; padding: 9px 16px; background: var(--accent); color: var(--accent-ink); cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap; }
+button.ghost, .btn.ghost { background: var(--surface-2); color: var(--text-primary); }
+button:disabled { opacity: .5; cursor: default; }
+input[type=text] { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-1); color: var(--text-primary); width: 100%; }
+
+/* upload */
+.top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; }
+.drop { display: block; border: 2px dashed var(--line); border-radius: var(--radius); padding: 26px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+.drop.over { border-color: var(--accent); background: var(--surface-2); }
+.drop strong { display: block; font-size: 16px; margin-bottom: 4px; }
+.row { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+.bar { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; margin-top: 12px; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width .2s; }
+
+/* library */
+.lib { display: grid; gap: 6px; max-height: 260px; overflow: auto; }
+.lib button { display: flex; justify-content: space-between; align-items: center; background: var(--surface-2); color: var(--text-primary); text-align: left; width: 100%; padding: 10px 12px; }
+.lib button.on { outline: 2px solid var(--accent); }
+.pill { font-size: 12px; padding: 2px 9px; border-radius: 99px; background: var(--m-other); color: var(--m-other-ink); white-space: nowrap; }
+.pill.done { background: var(--m-four); color: var(--m-four-ink); }
+.pill.failed { background: var(--m-wicket); color: var(--m-wicket-ink); }
+
+/* job progress */
+.steps { display: flex; gap: 0; margin: 6px 0 14px; flex-wrap: wrap; }
+.step { flex: 1; min-width: 120px; padding: 10px 10px 0; border-top: 4px solid var(--line); font-size: 13px; color: var(--text-tertiary); }
+.step.done { border-color: var(--good); color: var(--text-secondary); }
+.step.now { border-color: var(--accent); color: var(--text-primary); font-weight: 600; }
+.log { font: 12px/1.5 ui-monospace, Menlo, monospace; background: var(--surface-2); border-radius: 8px; padding: 10px 12px; max-height: 180px; overflow: auto; white-space: pre-wrap; color: var(--text-secondary); }
+
+/* result */
+.rhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.rhead h2 { margin: 0; font-size: 19px; }
+.tabs { display: inline-flex; background: var(--surface-2); border-radius: 9px; padding: 3px; }
+.tabs button { background: transparent; color: var(--text-secondary); padding: 7px 14px; }
+.tabs button.on { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.player { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 18px; }
+video { width: 100%; border-radius: 10px; background: #000; aspect-ratio: 16/9; display: block; }
+.now-playing { margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-height: 30px; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.filters button { background: var(--surface-2); color: var(--text-secondary); padding: 5px 11px; font-size: 13px; }
+.filters button.on { background: var(--text-primary); color: var(--surface-1); }
+.moments { max-height: 520px; overflow: auto; display: grid; gap: 6px; padding-right: 4px; }
+.m { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 9px 10px; border-radius: 9px; background: var(--surface-2); cursor: pointer; border: 2px solid transparent; text-align: left; color: var(--text-primary); }
+.m:hover { border-color: var(--line); }
+.m.on { border-color: var(--accent); }
+.m .t { font: 600 13px ui-monospace, Menlo, monospace; color: var(--text-secondary); padding-top: 2px; }
+.m .l1 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.m .l2 { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+.badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--m-other); color: var(--m-other-ink); }
+.badge.WICKET, .badge.FINISH { background: var(--m-wicket); color: var(--m-wicket-ink); }
+.badge.SIX { background: var(--m-six); color: var(--m-six-ink); }
+.badge.FOUR { background: var(--m-four); color: var(--m-four-ink); }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--text-primary); }
+.chip.dim { color: var(--text-tertiary); }
+
+/* all key moments */
+.ghead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 26px 0 12px; }
+.ghead h3 { margin: 0; font-size: 16px; }
+.gsel { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.gsel label { font-size: 12px; color: var(--text-secondary); display: grid; gap: 3px; }
+.gsel select { font: inherit; font-size: 13px; padding: 6px 28px 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-1); color: var(--text-primary); min-width: 120px; }
+.gsel .reset { align-self: end; font-size: 13px; padding: 6px 12px; }
+.gmore { display: flex; justify-content: center; margin-top: 14px; }
+.gmore button { padding: 9px 22px; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.gc { background: var(--surface-2); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.gc video { border-radius: 0; aspect-ratio: 16/9; }
+.gc .th { position: relative; aspect-ratio: 16/9; background: #000; cursor: pointer; border: 0; padding: 0; border-radius: 0; display: block; width: 100%; }
+.gc .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gc .th::after { content: ""; position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+  background: rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='white'/%3E%3C/svg%3E") center/26px no-repeat; }
+.gc .th:hover::after { background-color: rgba(0,0,0,.75); }
+.gc .gb { padding: 9px 11px 11px; display: grid; gap: 5px; flex: 1; }
+.gc .gt { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.gc .gl { font-size: 13px; color: var(--text-secondary); }
+.gc .ga { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+.gc .ga a, .gc .ga button { font-size: 12px; padding: 5px 10px; }
+
+/* stats */
+.stats { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
+.shead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.shead h3 { margin: 0; font-size: 16px; }
+.sgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; }
+.stats h4 { font-size: 13px; color: var(--text-secondary); margin: 4px 0 8px; font-weight: 600; }
+table.cmp { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+table.cmp th, table.cmp td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.cmp th { color: var(--text-secondary); font-weight: 600; }
+table.cmp .sw, .bside h4 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.bside { margin-bottom: 24px; }
+.tile .tb { font-size: 14px; margin-top: 4px; }
+@media (max-width: 900px) { .sgrid { grid-template-columns: 1fr; } }
+.stat h3 { font-size: 14px; margin: 0 0 10px; color: var(--text-secondary); font-weight: 600; }
+.teams { display: grid; gap: 10px; }
+.team { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; padding: 12px 14px; background: var(--surface-2); border-radius: 10px; }
+.team .sw { width: 12px; height: 12px; border-radius: 3px; }
+.team .nm { font-weight: 600; }
+.team .sc { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.team .sub { grid-column: 2 / 4; font-size: 13px; color: var(--text-secondary); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { background: var(--surface-2); border-radius: 10px; padding: 12px; }
+.tile b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.tile span { font-size: 13px; color: var(--text-secondary); }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.tip { position: fixed; pointer-events: none; background: var(--text-primary); color: var(--surface-1); font-size: 12px; padding: 6px 9px; border-radius: 6px; display: none; z-index: 10; white-space: nowrap; }
+details { margin-top: 8px; font-size: 13px; }
+details table { border-collapse: collapse; margin-top: 6px; }
+details td, details th { padding: 3px 10px 3px 0; text-align: left; font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+.note { font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
+@media (max-width: 900px) { .top, .player { grid-template-columns: 1fr; } .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header><h1>Cricket Highlights</h1><span>Upload a match, get the highlight reel, key moments, shot types and stats</span></header>
+<main>
+  <section class="top">
+    <div class="card">
+      <h2>New match</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="video/*,.ts,.m2ts,.mkv" hidden>
+        <strong id="dropTitle">Drop a match video here</strong>
+        <span class="muted small" id="dropSub">or click to choose a file (.ts, .mp4, .mkv, .mov)</span>
+      </label>
+      <div class="row">
+        <input type="text" id="name" placeholder="Match name, e.g. GT vs SRH, IPL 2026 Match 56">
+        <button id="go" disabled>Make highlights</button>
+      </div>
+      <div class="bar hidden" id="upBar"><i></i></div>
+      <div class="small muted" id="upText"></div>
+      <p class="note">Processing runs on a Kaggle GPU and takes about 35 minutes per hour of video (a full T20 match: about 2¼ hours). You can close this page and come back. The score-bar reel (Mode 1) is tuned for the IPL 2026 broadcast graphic; any other video still gets the pictures-only reel (Mode 2).</p>
+    </div>
+    <div class="card">
+      <h2>Matches</h2>
+      <div class="lib" id="lib"><span class="muted small">Loading…</span></div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="jobCard">
+    <div class="rhead"><h2 id="jobName"></h2><span class="muted small" id="jobTime"></span></div>
+    <div class="steps" id="steps"></div>
+    <div class="log" id="jobLog"></div>
+  </section>
+
+  <section class="card hidden" id="resCard">
+    <div class="rhead">
+      <h2 id="resName"></h2>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+        <div class="tabs" id="tabs"></div>
+        <a class="btn ghost" id="dl" download>Download reel</a>
+      </div>
+    </div>
+    <div class="player">
+      <div>
+        <video id="vid" controls preload="metadata"></video>
+        <div class="now-playing" id="nowPlaying"></div>
+      </div>
+      <div>
+        <div class="filters" id="filters"></div>
+        <div class="moments" id="moments"></div>
+      </div>
+    </div>
+    <div class="ghead"><h3 id="gTitle">All key moments</h3><div class="gsel" id="gSel"></div></div>
+    <div class="gallery" id="gallery"></div>
+    <div class="gmore" id="gMore"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mmss = t => { t = Math.max(0, Math.round(t)); return `${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`; };
+const hms = t => { t = Math.round(t); const h = Math.floor(t/3600), m = Math.floor(t%3600/60); return h ? `${h} h ${m} min` : `${m} min`; };
+let current = null, R = null, mode = null, filter = "ALL", pollT = null, file = null;
+
+// ---------------------------------------------------------------- upload
+const drop = $("#drop"), fileIn = $("#file");
+["dragover","dragenter"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", ev => pick(ev.dataTransfer.files[0]));
+fileIn.addEventListener("change", () => pick(fileIn.files[0]));
+function pick(f) {
+  if (!f) return; file = f;
+  $("#dropTitle").textContent = f.name; $("#dropSub").textContent = `${(f.size/1e9).toFixed(2)} GB`;
+  if (!$("#name").value) $("#name").value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+  $("#go").disabled = false;
+}
+$("#go").addEventListener("click", () => {
+  if (!file) return;
+  const x = new XMLHttpRequest(); $("#go").disabled = true; $("#upBar").classList.remove("hidden");
+  x.open("POST", "/api/upload?name=" + encodeURIComponent($("#name").value));
+  x.setRequestHeader("X-Filename", encodeURIComponent(file.name));
+  x.upload.onprogress = e => { if (e.lengthComputable) { const p = e.loaded/e.total*100; $("#upBar i").style.width = p + "%"; $("#upText").textContent = `Uploading to this computer… ${p.toFixed(0)}%`; } };
+  x.onload = () => {
+    const r = JSON.parse(x.responseText || "{}");
+    if (x.status !== 200) { $("#upText").textContent = "Upload failed: " + (r.error || x.status); $("#go").disabled = false; return; }
+    $("#upText").textContent = "Uploaded. Processing has started."; file = null; $("#dropTitle").textContent = "Drop a match video here";
+    $("#dropSub").textContent = "or click to choose a file (.ts, .mp4, .mkv, .mov)"; $("#name").value = "";
+    loadLib().then(() => open(r.id));
+  };
+  x.onerror = () => { $("#upText").textContent = "Upload failed (connection lost)."; $("#go").disabled = false; };
+  x.send(file);
+});
+
+// ---------------------------------------------------------------- library
+async function loadLib() {
+  const L = await (await fetch("/api/library")).json();
+  $("#lib").innerHTML = L.length ? L.map(m => `<button data-id="${esc(m.id)}" class="${m.id===current?"on":""}">
+      <span>${esc(m.name)}<br><span class="small muted">${esc(m.created)}${m.source==="library"?(m.id.endsWith("_kaggle")?" · Kaggle run":" · Mac run"):""}</span></span>
+      <span class="pill ${m.status==="done"?"done":m.status==="failed"?"failed":""}">${esc(m.status)}</span></button>`).join("")
+    : `<span class="muted small">No matches yet. Upload one on the left.</span>`;
+  $("#lib").querySelectorAll("button").forEach(b => b.onclick = () => open(b.dataset.id));
+  return L;
+}
+async function open(id) {
+  current = id; clearTimeout(pollT); loadLib(); history.replaceState(null, "", "#" + id);
+  if (id.startsWith("lib-")) return showResult(id);
+  const j = await (await fetch("/api/jobs/" + id)).json();
+  if (j.stage === "done") { $("#jobCard").classList.add("hidden"); return showResult(id); }
+  showJob(j);
+}
+
+// ---------------------------------------------------------------- job progress
+function showJob(j) {
+  $("#resCard").classList.add("hidden"); $("#jobCard").classList.remove("hidden");
+  $("#jobName").textContent = j.name;
+  const k = j.stages.indexOf(j.stage);
+  $("#steps").innerHTML = j.stages.map((s, i) => `<div class="step ${i<k||j.stage==="done"?"done":i===k?"now":""}">${esc(s[0].toUpperCase()+s.slice(1))}</div>`).join("");
+  const started = j.stage_t ? hms(j.now - j.stage_t) : "";
+  $("#jobTime").textContent = j.error ? "Failed" : `${j.stage} · for ${started}`;
+  $("#jobLog").textContent = (j.log || []).slice().reverse().join("\n") + (j.error ? "" : "");
+  if (j.error) { $("#jobTime").innerHTML = `<span class="pill failed">failed</span>`; return; }
+  pollT = setTimeout(async () => { if (current === j.id) open(j.id); }, 15000);
+}
+
+// ---------------------------------------------------------------- result
+async function showResult(id) {
+  $("#jobCard").classList.add("hidden");
+  R = await (await fetch("/api/result/" + id)).json();
+  $("#resCard").classList.remove("hidden"); $("#resName").textContent = R.name;
+  const modes = Object.keys(R.reels);
+  $("#tabs").innerHTML = modes.map(m => `<button data-m="${m}">${esc(R.reels[m].title)}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+  setMode(modes[0]); drawStats();
+}
+function setMode(m) {
+  mode = m; filter = "ALL"; G = {}; gAll = false;
+  $("#tabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  const reel = R.reels[m]; $("#vid").src = reel.url; $("#dl").href = reel.url;
+  drawMoments(); drawGallery();
+}
+const GROUPS = [["ALL","All"],["WICKET","Wickets"],["SIX","Sixes"],["FOUR","Fours"],["OTHER","Other"]];
+const groupOf = c => ["WICKET","FINISH"].includes(c.kind) ? "WICKET" : ["SIX","FOUR"].includes(c.kind) ? c.kind : "OTHER";
+function drawMoments() {
+  const C = R.reels[mode].clips;
+  $("#filters").innerHTML = GROUPS.map(([g, n]) => { const k = g==="ALL" ? C.length : C.filter(c => groupOf(c)===g).length;
+    return k || g==="ALL" ? `<button data-g="${g}" class="${g===filter?"on":""}">${n} ${k}</button>` : ""; }).join("");
+  $("#filters").querySelectorAll("button").forEach(b => b.onclick = () => { filter = b.dataset.g; drawMoments(); });
+  $("#moments").innerHTML = C.map((c, i) => (filter==="ALL" || groupOf(c)===filter) ? `
+    <button class="m" data-i="${i}">
+      <span class="t">${mmss(c.reel_t)}</span>
+      <span><span class="l1"><span class="badge ${c.kind}">${esc(c.label)}</span>${c.tags.map(t => `<span class="chip dim">${esc(t)}</span>`).join("")}
+        ${c.shot ? `<span class="chip" title="batting shot, model confidence ${Math.round((+c.p_shot||0)*100)}%">${esc(c.shot)}</span>` : ""}
+        ${c.bowl_type ? `<span class="chip">${esc(c.bowl_type)}</span>` : ""}</span>
+        <span class="l2 block">${line2(c)}</span></span>
+    </button>` : "").join("") || `<span class="muted small">No clips.</span>`;
+  $("#moments").querySelectorAll(".m").forEach(b => b.onclick = () => { const c = C[+b.dataset.i]; $("#vid").currentTime = c.reel_t + 0.05; $("#vid").play(); });
+}
+// ---------------------------------------------------------------- all key moments: one player per clip
+let G = {}, gAll = false; const G_FIRST = 4;
+const GF = [["kind", "Moment", c => c.label], ["shot", "Batting shot", c => c.shot], ["bowl_type", "Pace / spin", c => c.bowl_type],
+            ["team", "Team", c => c.team], ["batter", "Batter", c => c.kind === "WICKET" && c.out_batter ? c.out_batter : c.batter]];
+function drawGallery() {
+  const reel = R.reels[mode], C = reel.clips;
+  const ok = (c, skip) => GF.every(([k, , f]) => k === skip || !G[k] || f(c) === G[k]);
+  const show = C.map((c, i) => [c, i]).filter(([c]) => ok(c));
+  $("#gTitle").textContent = `All key moments (${show.length} of ${C.length})`;
+  $("#gSel").innerHTML = GF.map(([k, name, f]) => {                 // options = values still possible under the other choices
+    const n = {}; C.filter(c => ok(c, k)).forEach(c => { const v = f(c); if (v) n[v] = (n[v] || 0) + 1; });
+    const vals = Object.keys(n).sort((a, b) => n[b] - n[a]);
+    if (!vals.length && !G[k]) return "";
+    return `<label>${name}<select data-k="${k}"><option value="">All</option>${vals.map(v => `<option value="${esc(v)}" ${G[k] === v ? "selected" : ""}>${esc(v)} (${n[v]})</option>`).join("")}</select></label>`;
+  }).join("") + (Object.values(G).some(Boolean) ? `<button class="ghost reset" id="gReset">Clear</button>` : "");
+  $("#gSel").querySelectorAll("select").forEach(sel => sel.onchange = () => { G[sel.dataset.k] = sel.value; drawGallery(); });
+  if ($("#gReset")) $("#gReset").onclick = () => { G = {}; drawGallery(); };
+  const vis = gAll ? show : show.slice(0, G_FIRST);
+  $("#gallery").innerHTML = vis.map(([c, i]) => `
+    <div class="gc">
+      <button class="th" data-src="/clip/${encodeURIComponent(R.id)}/${mode}/${i}" aria-label="Play ${esc(c.label)}"><img loading="lazy" alt="" src="/thumb/${encodeURIComponent(R.id)}/${mode}/${i}"></button>
+      <div class="gb">
+        <div class="gt"><span class="badge ${c.kind}">${esc(c.label)}</span>${c.tags.map(t => `<span class="chip dim">${esc(t)}</span>`).join("")}
+          ${c.shot ? `<span class="chip">${esc(c.shot)}</span>` : ""}${c.bowl_type ? `<span class="chip">${esc(c.bowl_type)}</span>` : ""}
+          <span class="small muted" style="margin-left:auto">${Math.round(c.dur)} s</span></div>
+        <div class="gl">${line2(c)}</div>
+        <div class="ga"><a class="btn ghost" href="/clip/${encodeURIComponent(R.id)}/${mode}/${i}?dl=1" download>Download clip</a>
+          <button class="ghost" data-i="${i}">Play in reel</button></div>
+      </div>
+    </div>`).join("") || `<span class="muted small">No clips.</span>`;
+  $("#gMore").innerHTML = show.length > G_FIRST
+    ? `<button class="ghost" id="gMoreBtn">${gAll ? "Show fewer" : `See more (${show.length - G_FIRST} more clips)`}</button>` : "";
+  if ($("#gMoreBtn")) $("#gMoreBtn").onclick = () => {
+    const keep = gAll; gAll = !gAll; drawGallery();
+    if (keep) $("#gTitle").scrollIntoView({behavior: "smooth", block: "start"});
+  };
+  $("#gallery").querySelectorAll(".ga button").forEach(b => b.onclick = () => {
+    const c = C[+b.dataset.i]; $("#vid").currentTime = c.reel_t + 0.05; $("#vid").play(); $("#vid").scrollIntoView({behavior: "smooth", block: "center"}); });
+  $("#gallery").querySelectorAll(".th").forEach(t => t.onclick = () => {   // video loads only when asked for
+    document.querySelectorAll("video").forEach(o => o.pause());
+    const v = document.createElement("video"); v.src = t.dataset.src; v.controls = true; v.autoplay = true; v.poster = t.querySelector("img").src;
+    v.addEventListener("play", () => document.querySelectorAll("video").forEach(o => { if (o !== v) o.pause(); }));
+    t.replaceWith(v);
+  });
+}
+$("#vid").addEventListener("play", () => document.querySelectorAll("#gallery video").forEach(o => o.pause()));
+function line2(c) {
+  const a = [];
+  if (c.over) a.push(`Over ${esc(c.over)}`);
+  if (c.team && c.score) a.push(`${esc(c.team)} ${esc(c.score)}`);
+  if (c.kind === "WICKET" && c.out_batter) a.push(`${esc(c.out_batter)} out`);
+  else if (c.batter) a.push(esc(c.batter));
+  if (c.bowler) a.push(`bowler ${esc(c.bowler)}`);
+  if (!a.length) a.push(`at ${mmss(c.src_t)} in the match video`);
+  return a.join(" · ");
+}
+$("#vid").addEventListener("timeupdate", () => {
+  if (!R || !mode) return; const t = $("#vid").currentTime, C = R.reels[mode].clips;
+  const i = C.findIndex(c => t >= c.reel_t && t < c.reel_t + c.dur);
+  document.querySelectorAll(".m").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+  const c = C[i];
+  $("#nowPlaying").innerHTML = c ? `<span class="badge ${c.kind}">${esc(c.label)}</span>${c.shot?`<span class="chip">${esc(c.shot)}</span>`:""}${c.bowl_type?`<span class="chip">${esc(c.bowl_type)}</span>`:""}<span class="small muted">${line2(c)}</span>` : "";
+  const on = document.querySelector(".m.on"); if (on && !$("#vid").paused) on.scrollIntoView({block: "nearest"});
+});
+
+// ---------------------------------------------------------------- stats
+const tip = $("#tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+let statTab = "teams", shotF = {team: "", bowl: ""};
+function drawStats() {
+  const S = R.stats || {}, box = $("#stats"), T = S.teams || [];
+  const tabs = [["teams", "Teams"], ["shots", "Batting shots"], ["bowling", "Bowling"]].filter(([k]) => k === "teams" || (k === "shots" ? S.shots : (S.bowling || []).length));
+  if (!tabs.some(t => t[0] === statTab)) statTab = tabs[0][0];
+  box.innerHTML = `<div class="shead"><h3>Match stats</h3><div class="tabs" id="stTabs">${tabs.map(([k, n]) => `<button data-k="${k}" class="${k === statTab ? "on" : ""}">${n}</button>`).join("")}</div></div>
+    <div id="stBody"></div><p class="note">Read from the broadcast score bar and the shot model. Runs conceded include extras; shot type is right about 6 times in 10, pace or spin 93–98%.</p>`;
+  $("#stTabs").querySelectorAll("button").forEach(b => b.onclick = () => { statTab = b.dataset.k; drawStats(); });
+  ({teams: statsTeams, shots: statsShots, bowling: statsBowling})[statTab](S, T);
+}
+const sw = i => `<span class="sw" style="background:var(--series-${i + 1})"></span>`;
+function statsTeams(S, T) {
+  const el = $("#stBody");
+  if (!T.length) {
+    const m = R.reels.mode2 || R.reels.mode1, k = g => m.clips.filter(c => groupOf(c) === g).length;
+    el.innerHTML = `<div class="tiles"><div class="tile"><b>${k("FOUR")}</b><span>fours</span></div><div class="tile"><b>${k("SIX")}</b><span>sixes</span></div><div class="tile"><b>${k("WICKET")}</b><span>wickets</span></div></div>
+      <p class="note">No score bar was read for this video, so team stats are not available; these counts come from the pictures-only reel.</p>`; return;
+  }
+  const rows = [["Score", t => t.score], ["Overs", t => t.overs], ["Run rate", t => t.run_rate.toFixed(2)], ["Fours", t => t.fours], ["Sixes", t => t.sixes],
+    ["Runs from boundaries", t => t.boundary_pct + "%"], ["Dot balls", t => t.dots], ["Extras seen (wides, no-balls)", t => t.extras],
+    ["Best over", t => t.best_over ? `over ${t.best_over.over}: ${t.best_over.runs} runs` : "–"], ["Fifties", t => t.fifties.join(", ") || "–"]];
+  const ph = [...new Set(T.flatMap(t => t.phases.map(p => p.phase)))];
+  el.innerHTML = `<div class="sgrid">
+    <div><div class="teams">${T.map((t, i) => `<div class="team">${sw(i)}<span class="nm">${esc(t.team)}</span><span class="sc">${esc(t.score)}</span>
+        <span class="sub">${esc(t.overs)} overs · run rate ${t.run_rate.toFixed(2)}</span></div>`).join("")}</div>
+      <table class="cmp"><tr><th></th>${T.map((t, i) => `<th>${sw(i)}${esc(t.team)}</th>`).join("")}</tr>
+        ${rows.map(([n, f]) => `<tr><td>${n}</td>${T.map(t => `<td>${esc(f(t))}</td>`).join("")}</tr>`).join("")}</table></div>
+    <div><h4>Runs by over</h4><div class="legend">${T.map((t, i) => `<span><i style="background:var(--series-${i + 1})"></i>${esc(t.team)}</span>`).join("")}</div><div id="worm"></div>
+      <details><summary>Table</summary><table><tr><th>Over</th>${T.map(t => `<th>${esc(t.team)}</th>`).join("")}</tr>${wormTable(T)}</table></details>
+      <h4>Runs and wickets by phase</h4><div class="legend">${T.map((t, i) => `<span><i style="background:var(--series-${i + 1})"></i>${esc(t.team)}</span>`).join("")}</div><div id="phases"></div>
+      <details><summary>Table</summary><table><tr><th>Phase</th>${T.map(t => `<th>${esc(t.team)}</th>`).join("")}</tr>
+        ${ph.map(p => `<tr><td>${p}</td>${T.map(t => { const q = t.phases.find(x => x.phase === p); return `<td>${q ? `${q.runs}/${q.wickets} (${q.balls} balls)` : "–"}</td>`; }).join("")}</tr>`).join("")}</table></details></div>
+  </div>`;
+  drawWorm(T); drawPhases(T, ph);
+}
+function shotRows(S) {
+  return (S.shot_table || []).filter(r => r.shot && (!shotF.team || r.team === shotF.team) && (!shotF.bowl || r.bowl === shotF.bowl));
+}
+function statsShots(S, T) {
+  const el = $("#stBody"), J = shotRows(S), agg = {};
+  J.forEach(r => { const a = agg[r.shot] ||= {balls: 0, runs: 0, f: 0, s: 0, dots: 0, outs: 0};
+    a.balls++; a.runs += r.runs; a.f += r.k === "FOUR"; a.s += r.k === "SIX"; a.dots += r.runs === 0 && !r.wkt && r.legal; a.outs += r.wkt; });
+  const E = Object.entries(agg).sort((x, y) => y[1].balls - x[1].balls);
+  const sel = (k, n, opts) => `<label>${n}<select data-k="${k}"><option value="">All</option>${opts.map(o => `<option ${shotF[k] === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
+  const best = E.filter(e => e[1].balls >= 8).sort((x, y) => y[1].runs / y[1].balls - x[1].runs / x[1].balls)[0];
+  el.innerHTML = `${S.shot_table ? `<div class="gsel" style="margin-bottom:12px">${sel("team", "Batting team", T.map(t => t.team))}${sel("bowl", "Against", ["pace", "spin"])}</div>` : `<h4>Balls per shot (all ${S.balls} balls; no score bar, so runs per shot are not known)</h4>`}
+   ${S.shot_table ? `<div class="sgrid"><div><h4>Balls per shot (${J.length} balls matched to the score bar)</h4><div id="shots"></div></div>
+    <div><h4>What each shot produced</h4><table class="cmp"><tr><th>Shot</th><th>Balls</th><th>Runs</th><th>Strike rate</th><th>4s</th><th>6s</th><th>Dots</th><th>Out</th></tr>
+      ${E.map(([k, a]) => `<tr><td>${esc(k)}</td><td>${a.balls}</td><td>${a.runs}</td><td>${(a.runs / a.balls * 100).toFixed(0)}</td><td>${a.f}</td><td>${a.s}</td><td>${a.dots}</td><td>${a.outs}</td></tr>`).join("")}</table>
+      ${best ? `<p class="note">Most productive shot (8+ balls): <b>${esc(best[0])}</b>, ${(best[1].runs / best[1].balls * 100).toFixed(0)} runs per 100 balls.</p>` : ""}</div></div>`
+     : `<div id="shots"></div>`}`;
+  el.querySelectorAll("select").forEach(x => x.onchange = () => { shotF[x.dataset.k] = x.value; drawStats(); });
+  drawShots(S.shot_table ? Object.fromEntries(E.map(([k, a]) => [k, a.balls])) : S.shots);
+}
+function statsBowling(S, T) {
+  const el = $("#stBody"), B = S.bowling || [], sides = [...new Set(B.map(b => b.team))];
+  const summ = (list, type) => { const q = list.filter(b => b.type === type), lb = q.reduce((a, b) => a + b.balls, 0), r = q.reduce((a, b) => a + b.runs, 0);
+    return q.length ? `${Math.floor(lb / 6)}.${lb % 6} ov · ${r} runs · ${q.reduce((a, b) => a + b.wickets, 0)} wkts · econ ${(r / lb * 6).toFixed(2)}` : "–"; };
+  el.innerHTML = sides.map(side => { const list = B.filter(b => b.team === side), i = T.findIndex(t => t.team === side);
+    const best = list.slice().sort((x, y) => y.wickets - x.wickets || (x.econ ?? 99) - (y.econ ?? 99))[0];
+    return `<div class="bside"><h4>${i >= 0 ? sw(i) : ""}${esc(side)} bowling</h4>
+      <div class="tiles"><div class="tile"><span>Pace</span><b class="tb">${summ(list, "pace")}</b></div><div class="tile"><span>Spin</span><b class="tb">${summ(list, "spin")}</b></div>
+        <div class="tile"><span>Best figures</span><b class="tb">${best ? `${esc(best.bowler)} ${best.wickets}/${best.runs}` : "–"}</b></div></div>
+      <table class="cmp"><tr><th>Bowler</th><th>Type</th><th>Overs</th><th>Runs</th><th>Wkts</th><th>Econ</th><th>Dots</th><th>4s</th><th>6s</th></tr>
+      ${list.map(b => `<tr><td>${esc(b.bowler)}</td><td>${esc(b.type || "–")}</td><td>${b.overs}</td><td>${b.runs}</td><td>${b.wickets}</td><td>${b.econ == null ? "–" : b.econ.toFixed(2)}</td><td>${b.dots}</td><td>${b.fours}</td><td>${b.sixes}</td></tr>`).join("")}</table></div>`; }).join("");
+}
+function wormTable(T) {
+  const n = Math.max(...T.map(t => Math.ceil(Math.max(...t.worm.map(w => w[0]), 0) / 6)));
+  let rows = ""; for (let o = 1; o <= n; o++) rows += `<tr><td>${o}</td>${T.map(t => { const w = t.worm.filter(x => x[0] <= o*6).pop(); return `<td>${w ? w[1] : ""}</td>`; }).join("")}</tr>`;
+  return rows;
+}
+function drawWorm(T) {
+  const el = $("#worm"), W = el.clientWidth || 360, Hh = 220, pl = 34, pr = 10, pt = 8, pb = 24;
+  const maxB = 120, maxR = Math.max(20, ...T.flatMap(t => t.worm.map(w => w[1])));
+  const top = Math.ceil(maxR / 50) * 50, x = b => pl + b / maxB * (W - pl - pr), y = r => pt + (1 - r / top) * (Hh - pt - pb);
+  let s = `<svg width="${W}" height="${Hh}" role="img" aria-label="Runs by over for each team">`;
+  for (let r = 0; r <= top; r += 50) s += `<line x1="${pl}" x2="${W-pr}" y1="${y(r)}" y2="${y(r)}" stroke="var(--grid)"/><text x="${pl-6}" y="${y(r)+4}" text-anchor="end">${r}</text>`;
+  for (let o = 0; o <= 20; o += 5) s += `<text x="${x(o*6)}" y="${Hh-6}" text-anchor="middle">${o}</text>`;
+  T.forEach((t, i) => { const pts = [[0, 0], ...t.worm].map(w => `${x(w[0]).toFixed(1)},${y(w[1]).toFixed(1)}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="var(--series-${i+1})" stroke-width="2" stroke-linejoin="round"/>`; });
+  s += `<line id="xh" y1="${pt}" y2="${Hh-pb}" stroke="var(--text-tertiary)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  s += `<rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${Hh-pt-pb}" fill="transparent" id="wormHit"/></svg>`;
+  el.innerHTML = s;
+  const hit = $("#wormHit"), xh = $("#xh");
+  hit.addEventListener("mousemove", e => {
+    const r = hit.getBoundingClientRect(), b = Math.max(0, Math.min(maxB, (e.clientX - r.left) / r.width * maxB)), over = Math.ceil(b / 6) || 1;
+    xh.setAttribute("x1", x(over*6)); xh.setAttribute("x2", x(over*6)); xh.setAttribute("visibility", "visible");
+    showTip(e, `After over ${over}<br>` + T.map(t => { const w = t.worm.filter(q => q[0] <= over*6).pop(); return `${esc(t.team)}: ${w ? w[1] : "–"}`; }).join("<br>"));
+  });
+  hit.addEventListener("mouseleave", () => { xh.setAttribute("visibility", "hidden"); hideTip(); });
+}
+function drawPhases(T, ph) {
+  const el = $("#phases"), W = el.clientWidth || 360, lw = 118, bh = 14, gap = 2, grp = T.length * (bh + gap) + 14, Hh = ph.length * grp;
+  const mx = Math.max(1, ...T.flatMap(t => t.phases.map(p => p.runs)));
+  let s = `<svg width="${W}" height="${Hh}" role="img" aria-label="Runs and wickets by phase">`;
+  ph.forEach((p, k) => { const y0 = k * grp; s += `<text x="0" y="${y0 + bh + 2}" style="fill:var(--text-primary);font-size:12px">${p}</text>`;
+    T.forEach((t, i) => { const q = t.phases.find(x => x.phase === p); if (!q) return; const w = Math.max(4, q.runs / mx * (W - lw - 60)), yy = y0 + i * (bh + gap);
+      s += `<g class="pb" data-t="${esc(t.team)}: ${q.runs} runs, ${q.wickets} wickets in ${q.balls} balls (${p})"><rect x="${lw}" y="${yy}" width="${W - lw}" height="${bh + gap}" fill="transparent"/>
+        <rect x="${lw}" y="${yy}" width="${w}" height="${bh}" rx="4" fill="var(--series-${i + 1})"/><text x="${lw + w + 6}" y="${yy + bh - 3}">${q.runs}/${q.wickets}</text></g>`; }); });
+  el.innerHTML = s + "</svg>";
+  el.querySelectorAll(".pb").forEach(g => { g.addEventListener("mousemove", e => showTip(e, g.dataset.t)); g.addEventListener("mouseleave", hideTip); });
+}
+function drawShots(S) {
+  const el = $("#shots"); if (!el) return;
+  const E = Object.entries(S).sort((a, b) => b[1] - a[1]), W = el.clientWidth || 360, rowH = 26, lw = 74, Hh = Math.max(rowH, E.length * rowH);
+  if (!E.length) { el.innerHTML = `<span class="muted small">No balls for this choice.</span>`; return; }
+  const mx = Math.max(...E.map(e => e[1])), tot = E.reduce((a, e) => a + e[1], 0);
+  let s = `<svg width="${W}" height="${Hh}" role="img" aria-label="Balls per batting shot">`;
+  E.forEach(([k, v], i) => { const w = Math.max(4, v / mx * (W - lw - 44)), yy = i * rowH;
+    s += `<g class="sb" data-k="${esc(k)}" data-v="${v}"><rect x="0" y="${yy}" width="${W}" height="${rowH}" fill="transparent"/>
+      <text x="0" y="${yy+17}" style="fill:var(--text-primary);font-size:12px">${esc(k)}</text>
+      <rect x="${lw}" y="${yy+5}" width="${w}" height="${rowH-10}" rx="4" fill="var(--series-1)"/>
+      <text x="${lw+w+6}" y="${yy+17}">${v}</text></g>`; });
+  el.innerHTML = s + "</svg>";
+  el.querySelectorAll(".sb").forEach(g => { g.addEventListener("mousemove", e => showTip(e, `${g.dataset.k}: ${g.dataset.v} balls (${Math.round(g.dataset.v/tot*100)}%)`)); g.addEventListener("mouseleave", hideTip); });
+}
+window.addEventListener("resize", () => { if (R) drawStats(); });
+
+loadLib().then(L => { const id = location.hash.slice(1) || (L.find(m => m.status === "done") || {}).id; if (id) open(id); });
+setInterval(() => { if (!document.hidden) loadLib(); }, 30000);
+</script>
+</body>
+</html>

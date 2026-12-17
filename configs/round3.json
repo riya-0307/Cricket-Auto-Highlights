@@ -1,0 +1,30 @@
+{
+ "deliv_head_s": 2.0,
+ "lead_in": 0.0,
+ "use_t_eff": true,
+ "deliv_allow_nolive": true,
+ "cap_before_merge": true,
+ "near_miss_source": "ocr",
+ "snap": 2.5,
+ "wicket_replay_max": 8.0,
+ "after": {
+  "FOUR": 8,
+  "SIX": 12,
+  "WICKET": 14,
+  "MILESTONE": 14,
+  "FINISH": 22,
+  "NEAR_MISS": 10
+ },
+ "cap_after_update": {
+  "FOUR": 4,
+  "SIX": 8,
+  "WICKET": 8,
+  "MILESTONE": 12,
+  "FINISH": 30,
+  "NEAR_MISS": 6
+ },
+ "prev_slack": 10.0,
+ "search_back_ext": 90.0,
+ "referral_beat": true,
+ "no_reuse_prev": true
+}

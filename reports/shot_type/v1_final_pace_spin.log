@@ -1,0 +1,75 @@
+saved /tmp/foldA.pt {'shot': 1023, 'length': 1027, 'bowl_type': 1603, 'slower': 1184}
+
+== shot: {'n': 238, 'acc': 0.349, 'majority_baseline': 0.261, 'macro_f1': 0.345}
+pred     CUT  DEFENCE  DRIVE  FLICK  LOFT  MISS  PULL  SWEEP
+truth                                                       
+CUT        5        0      1      1     4     3     4      0
+DEFENCE    2        8      1      1     2     0     1      1
+DRIVE      6        3     17      6    22     0     6      2
+FLICK      0        1      6     22     7     0     9      3
+LOFT       0        1      4      3    13     1     3      3
+MISS       3        2      3      1     0     6     1      0
+PULL       2        2      7      4     8     2     9      4
+SWEEP      0        0      1      1     2     2     3      3
+
+== length: {'n': 318, 'acc': 0.286, 'majority_baseline': 0.377, 'macro_f1': 0.217}
+pred       BOUNCER  FULL  FULL_TOSS  GOOD  SHORT  YORKER
+truth                                                   
+BOUNCER          6     0          3     0      4       0
+FULL            13    31         26    13     29       8
+FULL_TOSS        0     3          1     0      3       1
+GOOD             6     6          5     6     30       5
+SHORT           20     8         17    11     44      10
+YORKER           0     0          2     3      1       3
+
+== bowl_type: {'n': 400, 'acc': 0.93, 'majority_baseline': 0.8, 'macro_f1': 0.879}
+pred   PACE  SPIN
+truth            
+PACE    316     4
+SPIN     24    56
+
+== slower: {'n': 320, 'acc': 0.697, 'majority_baseline': 0.919, 'macro_f1': 0.493}
+pred     NO  SLOWER
+truth              
+NO      213      81
+SLOWER   16      10
+
+SUMMARY {"shot": {"n": 238, "acc": 0.349, "majority_baseline": 0.261, "macro_f1": 0.345}, "length": {"n": 318, "acc": 0.286, "majority_baseline": 0.377, "macro_f1": 0.217}, "bowl_type": {"n": 400, "acc": 0.93, "majority_baseline": 0.8, "macro_f1": 0.879}, "slower": {"n": 320, "acc": 0.697, "majority_baseline": 0.919, "macro_f1": 0.493}}
+saved /tmp/foldB.pt {'shot': 1026, 'length': 1092, 'bowl_type': 1617, 'slower': 1191}
+
+== shot: {'n': 235, 'acc': 0.426, 'majority_baseline': 0.268, 'macro_f1': 0.343}
+pred     CUT  DEFENCE  DRIVE  FLICK  LOFT  MISS  PULL  SWEEP
+truth                                                       
+CUT        2        1      7      1     1     3     3      0
+DEFENCE    0        6      6      6     0     3     1      0
+DRIVE      3        4     24     18     4     0     0      0
+FLICK      0        7      6     38     5     1     5      1
+LOFT       1        0      4      3     7     0     3      0
+MISS       2        2      3      0     2     5     1      0
+PULL       0        1      2      8     3     0    17      1
+SWEEP      0        0      7      1     0     2     3      1
+
+== length: {'n': 253, 'acc': 0.285, 'majority_baseline': 0.395, 'macro_f1': 0.196}
+pred       BOUNCER  FULL  FULL_TOSS  GOOD  SHORT  YORKER
+truth                                                   
+BOUNCER          2     4          1     2      8       1
+FULL             3    18          3     9     17       8
+FULL_TOSS        2     5          2     4      3       5
+GOOD             2     7          4     4     12       4
+SHORT           13    15          2    15     44      11
+YORKER           3     4          2     3      9       2
+
+== bowl_type: {'n': 386, 'acc': 0.977, 'majority_baseline': 0.811, 'macro_f1': 0.961}
+pred   PACE  SPIN
+truth            
+PACE    311     2
+SPIN      7    66
+
+== slower: {'n': 313, 'acc': 0.888, 'majority_baseline': 0.927, 'macro_f1': 0.497}
+pred     NO  SLOWER
+truth              
+NO      277      13
+SLOWER   22       1
+
+SUMMARY {"shot": {"n": 235, "acc": 0.426, "majority_baseline": 0.268, "macro_f1": 0.343}, "length": {"n": 253, "acc": 0.285, "majority_baseline": 0.395, "macro_f1": 0.196}, "bowl_type": {"n": 386, "acc": 0.977, "majority_baseline": 0.811, "macro_f1": 0.961}, "slower": {"n": 313, "acc": 0.888, "majority_baseline": 0.927, "macro_f1": 0.497}}
+saved /kaggle/working/shot_heads.pt {'shot': 1261, 'length': 1345, 'bowl_type': 2003, 'slower': 1504}

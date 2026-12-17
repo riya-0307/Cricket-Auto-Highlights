@@ -1,0 +1,30 @@
+{
+ "effb0_frame": {
+  "acc": 0.5307,
+  "macro_f1": 0.5225
+ },
+ "effb0_vote": {
+  "acc": 0.5533,
+  "macro_f1": 0.5532
+ },
+ "effb0_gru": {
+  "acc": 0.5409,
+  "macro_f1": 0.5407
+ },
+ "effb0_gru_vote": {
+  "acc": 0.5667,
+  "macro_f1": 0.564
+ },
+ "clip_v4_logreg_val": {
+  "acc": 0.6199,
+  "macro_f1": 0.657
+ },
+ "clip_temporal_bilstm": {
+  "acc": 0.6009,
+  "macro_f1": 0.5885
+ },
+ "clip_temporal_tcn": {
+  "acc": 0.5569,
+  "macro_f1": 0.5205
+ }
+}

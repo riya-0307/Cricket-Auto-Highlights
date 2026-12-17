@@ -1,0 +1,10 @@
+gpu0 kkrgt: decode 2550s, ocr 2248s, bar 15248 gfx 15248
+gpu1 rcbmi: decode 2586s, ocr 2256s, bar 15504 gfx 15504
+gpu0 m52_gt_srh: decode 2182s, ocr 2066s, bar 13580 gfx 13580
+gpu1 m53_csk_lsg: decode 2625s, ocr 2496s, bar 15600 gfx 15600
+gpu0 m55_pbks_dc: decode 2424s, ocr 2266s, bar 14852 gfx 14852
+gpu1 m58_pbks_mi: decode 2354s, ocr 2239s, bar 14560 gfx 14560
+gpu0 m59_lsg_csk: decode 2204s, ocr 2201s, bar 13800 gfx 13800
+gpu1 m63_csk_srh: decode 2517s, ocr 2473s, bar 15400 gfx 15400
+gpu0 t56_gt_srh: decode 2069s, ocr 2209s, bar 12988 gfx 12988
+gpu1 t57_kkr_rcb: decode 2878s, ocr 2356s, bar 18120 gfx 18120

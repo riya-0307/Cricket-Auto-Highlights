@@ -1,0 +1,23 @@
+pred     CUT  DEFENCE  DRIVE  FLICK  LOFT  MISS  PULL  SWEEP
+truth                                                       
+CUT        6        0      8      1     0     2     1      0
+DEFENCE    2        8      3      2     0     1     0      0
+DRIVE      7        3     32      2     9     3     5      1
+FLICK      3        4      9     17     3     2     8      1
+LOFT       3        1      3      2     5     3    10      1
+MISS       2        3      2      0     4     3     2      0
+PULL       1        3      1      1     2     3    27      0
+SWEEP      1        1      3      1     0     1     3      2
+fold A {'acc': 0.432, 'majority_baseline': 0.262, 'macro_f1': 0.384}
+pred     CUT  DEFENCE  DRIVE  FLICK  LOFT  MISS  PULL  SWEEP
+truth                                                       
+CUT        7        2      4      0     2     1     2      0
+DEFENCE    0        9      1      8     0     3     1      0
+DRIVE      5        3     28      8     6     2     1      0
+FLICK      3        2      7     33     5     3     6      2
+LOFT       0        2      3      1     7     0     4      1
+MISS       1        2      2      0     3     3     3      0
+PULL       1        1      1      2     6     0    20      1
+SWEEP      3        0      2      4     0     0     2      3
+fold B {'acc': 0.45, 'majority_baseline': 0.263, 'macro_f1': 0.383}
+SUMMARY {"A": {"acc": 0.432, "majority_baseline": 0.262, "macro_f1": 0.384}, "B": {"acc": 0.45, "majority_baseline": 0.263, "macro_f1": 0.383}, "lomo": {"acc": 0.444, "majority_baseline": 0.267, "macro_f1": 0.376}}

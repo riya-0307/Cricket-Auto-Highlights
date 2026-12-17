@@ -1,0 +1,74 @@
+{
+ "effb0": {
+  "frame": {
+   "acc": 0.4793,
+   "macro_f1": 0.4484
+  },
+  "vote": {
+   "acc": 0.5225,
+   "macro_f1": 0.5074
+  },
+  "gru": {
+   "acc": 0.5415,
+   "macro_f1": 0.5476
+  },
+  "gru_vote": {
+   "acc": 0.5531,
+   "macro_f1": 0.5534
+  }
+ },
+ "dinov2_s": {
+  "frame": {
+   "acc": 0.4712,
+   "macro_f1": 0.4776
+  },
+  "vote": {
+   "acc": 0.542,
+   "macro_f1": 0.5693
+  },
+  "gru": {
+   "acc": 0.5399,
+   "macro_f1": 0.564
+  },
+  "gru_vote": {
+   "acc": 0.5255,
+   "macro_f1": 0.544
+  }
+ },
+ "clip_b32": {
+  "frame": {
+   "acc": 0.4756,
+   "macro_f1": 0.4757
+  },
+  "vote": {
+   "acc": 0.5397,
+   "macro_f1": 0.5615
+  },
+  "gru": {
+   "acc": 0.5233,
+   "macro_f1": 0.5353
+  },
+  "gru_vote": {
+   "acc": 0.5497,
+   "macro_f1": 0.544
+  }
+ },
+ "siglip_b": {
+  "frame": {
+   "acc": 0.4413,
+   "macro_f1": 0.4484
+  },
+  "vote": {
+   "acc": 0.4949,
+   "macro_f1": 0.5087
+  },
+  "gru": {
+   "acc": 0.5212,
+   "macro_f1": 0.528
+  },
+  "gru_vote": {
+   "acc": 0.5369,
+   "macro_f1": 0.5361
+  }
+ }
+}

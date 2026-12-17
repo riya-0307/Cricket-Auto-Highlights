@@ -1,0 +1,11 @@
+{
+ "transnet_per_hour": 605,
+ "hist_per_hour": 506,
+ "transnet_min": 71,
+ "transnet_in_hist": 0.7759017651573292,
+ "hist_in_transnet": 0.9275229357798165,
+ "base_T6": 1.0,
+ "base_T9": 0.8428571428571429,
+ "base_EV": 1.0,
+ "base_deliv": 0.95
+}
