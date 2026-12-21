@@ -11,6 +11,7 @@ Training labels (never used at run time): deliv_starts.csv (delivery starts from
   python mode2.py clips <work>                   # end to end: segment -> classify -> clips_mode2.csv
 """
 import sys, json
+import os
 import numpy as np, pandas as pd, torch
 from pathlib import Path
 from torch import nn
@@ -19,7 +20,7 @@ from temporal_views import H, cut_flags, Head
 CLS = ["BALL", "FOUR", "SIX", "WICKET", "NEAR_MISS"]
 PRE, POST = 2.0, 40.0                       # seconds of context before / after the delivery start
 NS = int((PRE + POST) * 2)
-SEG = dict(thr=0.25, min_gap=20.0)   # 0.5 -> 0.25 on 8 Dec: KKR vs GT sixes 17 -> 23 of 29, no extra false clips
+SEG = dict(thr=0.25, min_gap=float(os.environ.get("M2_MINGAP", "12")), keep=os.environ.get("M2_KEEP", "best"))   # thr 0.5 -> 0.25 on 8 Dec (KKR vs GT sixes 17 -> 23 of 29). 21 Dec: min_gap 20 -> 12 s and keep the surer of two close starts (was the first): held-out wickets 28 -> 29, sixes 65 -> 68, fours 105 -> 108 of 35/74/120, false clips 48 -> 48
 import os; USE_GFX = os.environ.get("M2_GFX", "1") == "1"; USE_NEWBAT = os.environ.get("M2_NEWBAT", "0") == "1"   # card input off: 8 Dec ablation, +1 wicket of 17 but ~2x false clips
 USE_GAP = os.environ.get("M2_GAP", "0") == "1"   # 9 Dec wicket fix: time to the next delivery (new batter walks in ~100 s after a wicket)
 
@@ -220,15 +221,18 @@ def run_range(w, s0=None, s1=None):
     t, F, c = t[m], F[m], c[m]; sh = sh[(sh.end_s > t[0]) & (sh.start_s < t[-1])]
     k = torch.load(H / os.environ.get("M2_DELIVERY", "models/delivery_gru.pt"), weights_only=False); dm = Head(n=2); dm.load_state_dict(k["state"]); dm.eval()
     with torch.no_grad(): p = dm(torch.tensor(F)[None], torch.tensor(c)[None]).softmax(-1)[0, :, 1].numpy()
-    starts, i = [], 0
+    starts, sp, i = [], [], 0
     while i < len(t):
         if p[i] >= SEG["thr"]:
             j = i
             while j < len(t) and p[j] >= SEG["thr"]: j += 1
             s = t[i]; cc = sh.start_s[(sh.start_s <= s + 0.5) & (sh.start_s >= s - 2.0)]; s = float(cc.iloc[-1]) if len(cc) else float(s)
-            if not starts or s - starts[-1] >= SEG["min_gap"]: starts.append(s)
+            pk = float(p[i:j].max())
+            if not starts or s - starts[-1] >= SEG["min_gap"]: starts.append(s); sp.append(pk)
+            elif SEG["keep"] == "best" and pk > sp[-1]: starts[-1] = s; sp[-1] = pk     # two starts too close: keep the surer one
             i = j
         else: i += 1
+    run_range.starts = list(starts)                     # kept ball starts of the last call (for evaluation)
     om = outcome_model(); rows = []; nb = newbat_times(w); nb = nb[(nb >= t[0]) & (nb <= t[-1])]
     EX = ball_extra(starts, nb, gap=om.ne > 1) if starts else np.zeros((0, om.ne), np.float32)
     gaps = np.r_[np.diff(starts), np.inf] if starts else np.zeros(0)

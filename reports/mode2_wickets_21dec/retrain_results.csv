@@ -1,0 +1,19 @@
+variant,fold,seed,WICKET_found,SIX_found,FOUR_found,WICKET_truth,SIX_truth,FOUR_truth,WICKET_typeok,SIX_typeok,FOUR_typeok,clips,false,wk_missed
+base6,val,0,11,47,50,16,54,58,10,45,47,140,31,kkrgt@14945 m55_pbks_dc@6856 m55_pbks_dc@6931 m55_pbks_dc@8897 m55_pbks_dc@11063
+base6,val,1,12,45,48,16,54,58,10,43,45,136,31,m55_pbks_dc@6856 m55_pbks_dc@6931 m55_pbks_dc@8897 m55_pbks_dc@11063
+base6,val,2,10,43,51,16,54,58,9,42,46,129,24,kkrgt@14528 kkrgt@14945 m55_pbks_dc@6856 m55_pbks_dc@6931 m55_pbks_dc@8897 m55_pbks_dc@11063
+base6,test,0,16,20,55,19,20,62,16,18,54,110,19,t56_gt_srh@8207 t56_gt_srh@10924 t57_kkr_rcb@10846
+base6,test,1,16,20,55,19,20,62,16,19,54,110,19,t56_gt_srh@8207 t56_gt_srh@10924 t57_kkr_rcb@10846
+base6,test,2,15,20,55,19,20,62,15,19,54,113,23,t56_gt_srh@8207 t56_gt_srh@10924 t57_kkr_rcb@8595 t57_kkr_rcb@10846
+more8,val,0,11,47,51,16,54,58,10,44,46,144,33,kkrgt@14945 m55_pbks_dc@6856 m55_pbks_dc@6931 m55_pbks_dc@8897 m55_pbks_dc@11063
+more8,val,1,12,45,51,16,54,58,9,45,44,142,32,m55_pbks_dc@6856 m55_pbks_dc@6931 m55_pbks_dc@8897 m55_pbks_dc@11063
+more8,val,2,13,47,54,16,54,58,11,46,51,165,48,m55_pbks_dc@6856 m55_pbks_dc@6931 m55_pbks_dc@8897
+more8,test,0,15,20,54,19,20,62,15,18,54,105,16,t56_gt_srh@8207 t56_gt_srh@10924 t56_gt_srh@11145 t57_kkr_rcb@10846
+more8,test,1,16,20,54,19,20,62,16,19,54,108,17,t56_gt_srh@8207 t56_gt_srh@10924 t57_kkr_rcb@10846
+more8,test,2,16,20,55,19,20,62,16,18,52,115,24,t56_gt_srh@8207 t56_gt_srh@10924 t57_kkr_rcb@10846
+more8w2,val,0,11,45,52,16,54,58,10,43,44,139,28,kkrgt@14945 m55_pbks_dc@6856 m55_pbks_dc@6931 m55_pbks_dc@8897 m55_pbks_dc@11063
+more8w2,val,1,12,48,52,16,54,58,11,47,43,162,48,m55_pbks_dc@6856 m55_pbks_dc@6931 m55_pbks_dc@8897 m55_pbks_dc@11063
+more8w2,val,2,13,43,55,16,54,58,12,42,47,150,36,m55_pbks_dc@6856 m55_pbks_dc@6931 m55_pbks_dc@8897
+more8w2,test,0,16,20,54,19,20,62,16,18,53,119,28,t56_gt_srh@8207 t56_gt_srh@10924 t57_kkr_rcb@10846
+more8w2,test,1,16,19,55,19,20,62,16,18,54,114,24,t56_gt_srh@8207 t56_gt_srh@10924 t57_kkr_rcb@10846
+more8w2,test,2,16,19,55,19,20,62,16,17,55,113,23,t56_gt_srh@8207 t56_gt_srh@10924 t57_kkr_rcb@10846

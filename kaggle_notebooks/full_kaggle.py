@@ -12,6 +12,7 @@ First a SMOKE TEST: the same steps on the first 20 minutes of the first match; t
 Outputs (/kaggle/working/<OutputName>/): *_Mode1_ScoreBar_Highlights.mp4, *_Mode2_NoScoreBar_Highlights.mp4,
   *_clips_mode1.csv, *_clips_mode2.csv, *_scorebar_events.csv, *_shot_types.csv, run.log
 To run other matches: attach the dataset holding the video and edit MATCHES.
+Code is carried inside the notebook (CODE); the dataset riya192/highlight-models holds only the model weights.
 """
 import os, sys, json, shutil, subprocess, time, tarfile, glob
 from pathlib import Path
@@ -19,6 +20,7 @@ from pathlib import Path
 # (work id, video file name in an attached dataset, output name)
 MATCHES = [("m56_gt_srh", "m56_gt_srh.ts", "GT_vs_SRH_IPL2026_M56")]
 SMOKE_MIN = 20
+CODE = {}   # pipeline source files {path: text}, filled in when the notebook is built (webapp/server.py, build_notebook.py)
 
 IN, OUT = Path("/kaggle/input"), Path("/kaggle/working")
 H = Path("/tmp/app"); WORK = Path("/tmp/work")
@@ -38,9 +40,13 @@ def setup():
     pip("install", "-q", "--force-reinstall", "--no-deps", "onnxruntime-gpu"); pip("install", "-q", "onnxruntime-gpu[cuda,cudnn]")
     if not shutil.which("ffmpeg"):                                    # render.py / shot code call the system ffmpeg
         import imageio_ffmpeg; os.symlink(imageio_ffmpeg.get_ffmpeg_exe(), "/usr/local/bin/ffmpeg")
-    tgz = find("highlight_app.tar.gz")
-    if tgz and tgz.is_file(): H.parent.mkdir(exist_ok=True); tarfile.open(tgz).extractall("/tmp"); shutil.move("/tmp/highlight_app", H)
-    else: shutil.copytree(find("rules.py").parent, H, dirs_exist_ok=True)
+    if CODE:                                                          # code carried inside this notebook
+        for n, src in CODE.items(): (H / n).parent.mkdir(parents=True, exist_ok=True); (H / n).write_text(src)
+        shutil.copytree(find("efficientnet_b0.pt").parent, H / "models", dirs_exist_ok=True)   # dataset highlight-models
+    else:                                                             # older runs: code + models bundle dataset
+        tgz = find("highlight_app.tar.gz")
+        if tgz and tgz.is_file(): H.parent.mkdir(exist_ok=True); tarfile.open(tgz).extractall("/tmp"); shutil.move("/tmp/highlight_app", H)
+        else: shutil.copytree(find("rules.py").parent, H, dirs_exist_ok=True)
     assert (H / "rules.py").exists() and (H / "models/shot_pose.pt").exists(), "code bundle not found"
 
 

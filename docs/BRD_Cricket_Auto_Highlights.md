@@ -28,8 +28,8 @@ the batting shot, pace or spin, and the score (for example `Four | Drive | pace 
 | What | Result | Measured on |
 |---|---|---|
 | Mode 1: key moments found | **97.1 %** (636 of 655) with the Kaggle OCR (95 % before the 21 Dec fix); 97.6 % with the Mac OCR | all 10 matches |
-| Mode 2: fours and sixes found | **88 %** | 4 held-out matches |
-| Mode 2: wickets found | **80 %** (28 of 35) | 4 held-out matches |
+| Mode 2: fours and sixes found | **91 %** (176 of 194; 88 % before 21 Dec) | 4 held-out matches |
+| Mode 2: wickets found | **83 %** (29 of 35; 80 % before 21 Dec) | 4 held-out matches |
 | Mode 2: clips that are a real moment | about **80 %** | 4 held-out matches |
 | Batting shot type (6 shots) | **57–63 %** on IPL footage; 77 % on the public CricShot10 test set | held-out matches |
 | Pace or spin | **93–98 %** | held-out matches |
@@ -40,7 +40,7 @@ two free NVIDIA T4 GPUs. A full T20 broadcast takes about 2¼ hours, a 30-minute
 running cost: Kaggle gives 30 free GPU hours a week, enough for about 13 full matches.
 
 **Main limits today.**
-- Mode 2 still misses about 1 wicket in 5.
+- Mode 2 still misses about 1 wicket in 6.
 - The batting shot is right about 6 times in 10.
 - Mode 1's score-bar reader is tuned to the IPL 2026 graphic; other broadcasters get the Mode 2 reel.
 - The web app is reachable only on the office network for now.
@@ -179,7 +179,7 @@ and their commentary was opened only after the reels were made.
 |---|---|---|
 | All 10 matches, every key moment | **97.1 %** (636 / 655) with EasyOCR (95 % before the S-13 fix); 97.6 % with Apple Vision | n/a (6 of the 10 are its training matches) |
 | Blind test, 2 unseen matches (10 Dec) | 108 / 110 (98 %); the 2 misses were match-ending balls hidden by the result card | 94 / 110 (85 %) before the wicket rules |
-| 4 held-out matches, full match | — | fours + sixes 88 %, wickets 28 / 35 (80 %), about 80 % of clips are real moments |
+| 4 held-out matches, full match | — | fours + sixes **91 %** (176 / 194), wickets **29 / 35 (83 %)**, about 80 % of clips are real moments (21 Dec ball-start fix; before: 88 %, 28 / 35) |
 | GT vs SRH, Kaggle run (24 fours, 8 sixes, 12 wickets) | 23 + 8 + 12 = **43 / 44** | 23 + 8 + 8 = **39 / 44** |
 
 **Mode 2 without a score bar (web-app test).** A 30-minute powerplay had its score bar blacked out and was uploaded through the web app:
@@ -212,7 +212,7 @@ Each model's own accuracy, measured on data it was not trained on. The whole-pip
 | EfficientNet-B0 | Camera view (12 classes) | Finds the delivery shot for **96 %** of clips. Per frame 55 % (macro F1 0.49). Per camera shot, 8 classes: 76 %, or 80 % with the time model | Validation videos (1,165 frames, 309 camera shots) |
 | EasyOCR / Apple Vision | Reads the score bar | Mode 1 key moments **97.1 %** with EasyOCR (was 95 %), **97.6 %** with Apple Vision | 10 matches |
 | Delivery GRU | Where each ball starts | Recall **93 %**, precision 73 % (within ±2 s); most extra starts are replays and are then classed as ordinary balls | KKR vs GT |
-| Outcome GRU + wicket rules | Four / six / wicket | Fours + sixes **88 %**, wickets **80 %**, precision about 80 % | 4 held-out matches |
+| Outcome GRU + wicket rules | Four / six / wicket | Fours + sixes **91 %**, wickets **83 %**, precision about 80 % | 4 held-out matches |
 | Faster R-CNN + RTMPose-l | Find the batter, body keypoints | Pretrained, not measured on their own (they feed the shot model) | — |
 | GCN-TCN pose model | Batting shot (6 shots) | **57–63 %** on IPL footage (62.7 % / 59.8 % / 56.9 %; guessing the most common shot: 33–41 %). **77 %** on the CricShot10 test set | Held-out matches; 247 CricShot10 clips |
 | DINOv2-small + BiGRU | Pace or spin | **97.7 %** (always guessing pace: 81 %); 93–98 % across matches | 386 held-out balls |
@@ -228,6 +228,7 @@ finding the delivery shot, which works 96 % of the time.
 | MobileNetV3 (camera view) | Delivery shot found for 77 % of clips (EfficientNet-B0: 96 %) | Weaker where it matters |
 | Picture-only batting-shot model | 43 % | Pose model is 57–63 % |
 | 8 batting shots instead of 6 | 49 % | Too many similar shots to separate |
+| Mode 2 moment model trained on 8 matches instead of 6 (21 Dec, 3 seeds) | Wickets 27.7–28.0 of 35 (shipped 28), false clips 57–62 (shipped 48) | No gain, more false clips |
 | Ball-length head | 29 % | Worse than always guessing the most common length (40 %) |
 | Slower-ball head | 89 % | Worse than always guessing "not slower" (93 %) |
 | Commentary speech-to-text (wicket words) | Right 7–9 % of the time | +1 wicket for +16 false clips |
@@ -294,7 +295,7 @@ Not in the repository:
 
 | Limit / risk | Effect | Mitigation / plan |
 |---|---|---|
-| Mode 2 misses ~1 wicket in 5 | A wicket may be missing from the no-score-bar reel | Wicket gap and card rules (R-M8, R-M9); more wicket training balls; replay detector |
+| Mode 2 misses ~1 wicket in 6 | A wicket may be missing from the no-score-bar reel | Wicket gap and card rules (R-M8, R-M9); ball-start fix (R-M1, 21 Dec). The 6 left give the model no signal (back-to-back wickets, last wicket before a break): needs a new cue such as the dismissal replay sequence. More training matches did not help (tested 21 Dec) |
 | Shot type right ~6 times in 10 | Captions and shot stats are indicative only; labelled as such in the app | More labelled IPL shots; side-on camera angle where available |
 | Score-bar reader tuned to the IPL 2026 graphic | Other broadcasters get Mode 2 only | Automatic score-bar locator (M7, planned) |
 | Match-ending ball hidden by the result card | Mode 1 can miss the final ball as an event (the finish clip still shows it) | Tag the last delivery with the result |
@@ -404,7 +405,7 @@ the bottom 12 % of the frame (the bar band) is masked in the features and ignore
 
 | ID | Rule |
 |---|---|
-| R-M1 | **Ball segmentation**: a ball starts where M9's p(delivery) rises above **0.25** (v2.0 draft: 0.5; lowered 8 Dec, KKR vs GT sixes 17 → 23 of 29 with no extra false clips); starts closer than **20 s** to the previous one are dropped; the start snaps to the shot cut in [−2 s, +0.5 s] |
+| R-M1 | **Ball segmentation**: a ball starts where M9's p(delivery) rises above **0.25** (v2.0 draft: 0.5; lowered 8 Dec, KKR vs GT sixes 17 → 23 of 29 with no extra false clips); starts closer than **12 s** are merged, keeping the one with the higher delivery probability (**21 Dec**; was 20 s, first kept: held-out wickets 28 → 29, sixes 65 → 68, fours 105 → 108, false clips unchanged); the start snaps to the shot cut in [−2 s, +0.5 s] |
 | R-M2 | **Moment type**: M13 classifies each ball from its 42 s window (features, cut flag, graphics flags) |
 | R-M3 | **Graphics evidence**: full-frame OCR at 1 fps (above the bar band) sets six flags per 0.5 s: `FOUR`, `SIX`/`MAXIMUM`, `OUT`/`WICKET`/`CAUGHT`/`BOWLED`/`LBW`/`STUMPED`/`RUN OUT`, `REVIEW`/`DRS`/`UMPIRE'S CALL`, `DROPPED`, `FIFTY`/`CENTURY` |
 | R-M4 | **Near-miss**: a class of M13; trained from commentary strong near-misses. **Not yet reliable** (0 of 2 in the KKR vs GT windows); Mode 1 overlays (R-E5) remain the near-miss source |
@@ -502,4 +503,4 @@ Full numbers: `Highlights_QA_Report_v2.pdf`.
 | v1.1 | Nov 2026 | Mode 1 rules, tests and three test rounds on RCB vs MI |
 | v2.0 | 7 Dec 2026 | Any-length input; Mode 2 (no score bar) designed |
 | v2.1 | 10 Dec 2026 | Mode 2 models built; blind test on 2 unseen matches; wicket gap rule R-M8; reversed-decision rule S-12 |
-| **v3.0** | **17 Dec 2026** (21 Dec: accuracy tables 7.3–7.4; score-bar rule S-13, Kaggle Mode 1 95 % → 97.1 %) | Rewritten for management: summary, pipeline diagram, model choices. Adds: batting shot type and pace/spin models; captions; new-batter card rule R-M9; speech-to-text and wicket-word tests (rejected); full pipeline on Kaggle GPUs; web app with key moments, filters and match stats; Mode 2 test without a score bar |
+| **v3.0** | **17 Dec 2026** (21 Dec: accuracy tables 7.3–7.4; score-bar rule S-13, Kaggle Mode 1 95 % → 97.1 %; Mode 2 ball-start fix R-M1, wickets 80 → 83 %, fours + sixes 88 → 91 %) | Rewritten for management: summary, pipeline diagram, model choices. Adds: batting shot type and pace/spin models; captions; new-batter card rule R-M9; speech-to-text and wicket-word tests (rejected); full pipeline on Kaggle GPUs; web app with key moments, filters and match stats; Mode 2 test without a score bar |

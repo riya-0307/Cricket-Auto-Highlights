@@ -23,7 +23,8 @@ KAGGLE = str(ROOT / ".venv/bin/kaggle")
 USER = json.load(open(Path.home() / ".kaggle/kaggle.json"))["username"]   # username only, never the key
 KERNEL = f"{USER}/ocr-swap-gpu"                  # T4 x2, already set up in the Kaggle UI
 UPLOADS = f"{USER}/highlight-uploads"            # private dataset that carries the uploaded video
-VIDEOS = f"{USER}/ipl-match-videos"; CODE = f"{USER}/highlight-app"
+VIDEOS = f"{USER}/ipl-match-videos"; MODELS = f"{USER}/highlight-models"   # model weights only; the code goes inside the notebook
+SKIP_PY = {"tn_mps.py", "bakeoff_views.py", "shots_histdiff.py"}             # not part of the pipeline
 STAGES = ["uploaded", "sending to Kaggle", "waiting for Kaggle", "processing on GPU", "downloading results", "done"]
 LOCK = threading.Lock(); QUEUE = []; QCOND = threading.Condition()
 
@@ -75,11 +76,14 @@ def run_job(job):
         kd = JOBS / "_kernel"; shutil.rmtree(kd, ignore_errors=True); kd.mkdir()
         src = (H / "kaggle_notebooks/full_kaggle.py").read_text()
         src = re.sub(r"^MATCHES = .*$", f"MATCHES = [({jid!r}, {job['kfile']!r}, {job['out_name']!r})]", src, count=1, flags=re.M)
+        code = {p.name: p.read_text() for p in sorted(H.glob("*.py")) if p.name not in SKIP_PY}
+        code |= {f"configs/{p.name}": p.read_text() for p in sorted((H / "configs").glob("*.json"))}
+        assert "CODE = {}" in src; src = src.replace("CODE = {}", "CODE = " + repr(code), 1)
         (kd / "full_kaggle.py").write_text(src)
         (kd / "kernel-metadata.json").write_text(json.dumps({
             "id": KERNEL, "title": "ocr swap gpu", "code_file": "full_kaggle.py", "language": "python", "kernel_type": "script",
             "is_private": "true", "enable_gpu": "true", "enable_tpu": "false", "enable_internet": "true",
-            "dataset_sources": [VIDEOS, CODE, UPLOADS], "competition_sources": [], "kernel_sources": [], "model_sources": []}))
+            "dataset_sources": [VIDEOS, MODELS, UPLOADS], "competition_sources": [], "kernel_sources": [], "model_sources": []}))
         stage(job, "waiting for Kaggle", "starting the GPU job")
         for _ in range(60):                                              # free tier: at most 2 GPU sessions
             rc, out = kg("kernels", "push", "-p", str(kd), timeout=600)
