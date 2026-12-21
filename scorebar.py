@@ -80,21 +80,29 @@ if res:   # S-10 (v1.2): the final ball is often on screen only briefly before t
 st["stable"] = ok
 st.to_csv(outd / "scorebar_state.csv", index=False)
 L = st[st.stable].copy()
-# innings = team; drop readings that go backwards within an innings (OCR slips that survived debouncing)
-seg, prev = [], {}
-_n = pd.Series(list(zip(L.team, L.runs, L.wkts, L.balls))).value_counts()      # stable seconds per state
-for _, r in L.iterrows():
-    p = prev.get(r.team)
-    if p is not None and (r.runs < p.runs or r.wkts < p.wkts or r.balls < p.balls or r.runs - p.runs > 14 or r.balls - p.balls > 12):
-        # S-12: a decision reversed on review (e.g. 9-1 back to 9-0) steps the bar back; accept the lower state when it is
-        # shown for >= 15 s, and drop the states it rolls back (else the innings stays locked on the overturned score)
-        back = 0 <= p.wkts - r.wkts <= 1 and 0 <= p.balls - r.balls <= 1 and abs(r.runs - p.runs) <= 6 and r.runs >= p.runs - 6
-        if not (back and _n.get((r.team, r.runs, r.wkts, r.balls), 0) >= 15): continue
-        while seg and seg[-1].team == r.team and (seg[-1].runs > r.runs or seg[-1].wkts > r.wkts or seg[-1].balls > r.balls): seg.pop()
-        seg.append(r); prev[r.team] = r; continue
-    if p is None or (r.runs, r.wkts, r.balls) != (p.runs, p.wkts, p.balls):
-        seg.append(r)
-    prev[r.team] = r
+# innings = team. Keep, per innings, the heaviest chain of score states that never goes backwards (runs, wickets,
+# balls) and never jumps more than 14 runs / 12 balls, each state weighted by its stable seconds on screen (v3).
+# A short OCR misread (e.g. overs 14 read as 16) can then neither lock the innings nor turn a six into a four.
+# A decision reversed on review (9-1 back to 9-0, S-12) is handled the same way: the short overturned state drops out.
+seg = []
+for t in dict.fromkeys(L.team):
+    g = L[L.team == t]; k = list(zip(g.runs, g.wkts, g.balls))
+    runs = []                                    # consecutive stable seconds with the same state = one segment
+    for i, key_ in enumerate(k):
+        if runs and runs[-1][0] == key_: runs[-1][2] += 1
+        else: runs.append([key_, i, 1])
+    n = len(runs); best = [0.0] * n; back = [-1] * n
+    for i in range(n):
+        (r, w, b), _, c = runs[i]; best[i] = c
+        for j in range(i - 1, -1, -1):
+            (rj, wj, bj) = runs[j][0]
+            if rj <= r and wj <= w and bj <= b and r - rj <= 14 and b - bj <= 12 and best[j] + c > best[i]:
+                best[i] = best[j] + c; back[i] = j
+    i = max(range(n), key=best.__getitem__) if n else -1; chain = []
+    while i >= 0: chain.append(i); i = back[i]
+    last = None
+    for i in reversed(chain):
+        if runs[i][0] != last: seg.append(g.iloc[runs[i][1]]); last = runs[i][0]
 S = pd.DataFrame(seg).reset_index(drop=True)
 # a confirmed state is dated from its EARLIEST raw reading after the previous state (a lone reading right
 # after the ball, then hidden by replays/graphics, would otherwise delay t_update until the bar returns)

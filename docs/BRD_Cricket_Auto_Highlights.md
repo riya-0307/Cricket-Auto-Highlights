@@ -27,7 +27,7 @@ the batting shot, pace or spin, and the score (for example `Four | Drive | pace 
 
 | What | Result | Measured on |
 |---|---|---|
-| Mode 1: key moments found | **95 %** (622 of 655) with the Kaggle OCR; 97.6 % with the Mac OCR | all 10 matches |
+| Mode 1: key moments found | **97.1 %** (636 of 655) with the Kaggle OCR (95 % before the 21 Dec fix); 97.6 % with the Mac OCR | all 10 matches |
 | Mode 2: fours and sixes found | **88 %** | 4 held-out matches |
 | Mode 2: wickets found | **80 %** (28 of 35) | 4 held-out matches |
 | Mode 2: clips that are a real moment | about **80 %** | 4 held-out matches |
@@ -154,7 +154,7 @@ set (25 videos, ~5 h).
 |---|---|---|---|---|
 | Camera cuts | **TransNetV2** (pretrained, not retrained) | Finds every cut and fade between camera shots | Best open cut detector; works on 48×27 thumbnails, so a 4-hour match costs minutes. Handles the dissolves broadcasters use into replays | Colour-histogram difference (misses fades) |
 | Picture features | **EfficientNet-B0** (ImageNet, fine-tuned on 12 camera views) | Describes each half-second; tells the bowler's run-up view from close-ups, crowd, replays | Best accuracy for its size (4 M parameters). Finds the delivery shot for 96 % of clips | MobileNetV3 (faster but found the delivery shot only 77 % of the time); CLIP + linear classifier (baseline, weaker) |
-| Score bar and graphics text | **EasyOCR** on Kaggle; **Apple Vision** on a Mac | Reads the score bar once a second and the full frame for graphics | Mature, free, runs on GPU. Apple Vision is slightly better (97.6 % vs 95 %) but needs a Mac | — |
+| Score bar and graphics text | **EasyOCR** on Kaggle; **Apple Vision** on a Mac | Reads the score bar once a second and the full frame for graphics | Mature, free, runs on GPU. Apple Vision is slightly better (97.6 % vs 97.1 %) but needs a Mac | — |
 | Score-bar parser and clip rules (Mode 1) | **Rules**, no model | Turns readings into a ball-by-ball scorecard; picks and cuts clips | The broadcaster's own scoring is the truth; rules are exact and easy to audit | — |
 | Ball start (Mode 2) | **Delivery GRU** (small recurrent network on EfficientNet features) | Finds where each ball starts, every half-second | Learns from ~2,300 balls that the score bar labelled automatically; 93 % of starts found | — |
 | Moment (Mode 2) | **Outcome GRU** with attention | Says four / six / wicket / near-miss / nothing from the 42 s after a ball starts | Same automatic labels; uses the pictures and the on-screen graphics together | Gap-to-next-ball as a model input (no gain) |
@@ -177,7 +177,7 @@ and their commentary was opened only after the reels were made.
 
 | Test | Mode 1 (score bar) | Mode 2 (no score bar) |
 |---|---|---|
-| All 10 matches, every key moment | 95 % (622 / 655) with EasyOCR; 97.6 % with Apple Vision | n/a (6 of the 10 are its training matches) |
+| All 10 matches, every key moment | **97.1 %** (636 / 655) with EasyOCR (95 % before the S-13 fix); 97.6 % with Apple Vision | n/a (6 of the 10 are its training matches) |
 | Blind test, 2 unseen matches (10 Dec) | 108 / 110 (98 %); the 2 misses were match-ending balls hidden by the result card | 94 / 110 (85 %) before the wicket rules |
 | 4 held-out matches, full match | — | fours + sixes 88 %, wickets 28 / 35 (80 %), about 80 % of clips are real moments |
 | GT vs SRH, Kaggle run (24 fours, 8 sixes, 12 wickets) | 23 + 8 + 12 = **43 / 44** | 23 + 8 + 8 = **39 / 44** |
@@ -210,7 +210,7 @@ Each model's own accuracy, measured on data it was not trained on. The whole-pip
 |---|---|---|---|
 | TransNetV2 | Camera cuts | No hand-labelled cut truth. Clip edges land on a cut 84 % of the time; with its cuts the clip starts on the delivery 95 % of the time | RCB vs MI |
 | EfficientNet-B0 | Camera view (12 classes) | Finds the delivery shot for **96 %** of clips. Per frame 55 % (macro F1 0.49). Per camera shot, 8 classes: 76 %, or 80 % with the time model | Validation videos (1,165 frames, 309 camera shots) |
-| EasyOCR / Apple Vision | Reads the score bar | Mode 1 key moments **95 %** with EasyOCR, **97.6 %** with Apple Vision | 10 matches |
+| EasyOCR / Apple Vision | Reads the score bar | Mode 1 key moments **97.1 %** with EasyOCR (was 95 %), **97.6 %** with Apple Vision | 10 matches |
 | Delivery GRU | Where each ball starts | Recall **93 %**, precision 73 % (within ±2 s); most extra starts are replays and are then classed as ordinary balls | KKR vs GT |
 | Outcome GRU + wicket rules | Four / six / wicket | Fours + sixes **88 %**, wickets **80 %**, precision about 80 % | 4 held-out matches |
 | Faster R-CNN + RTMPose-l | Find the batter, body keypoints | Pretrained, not measured on their own (they feed the shot model) | — |
@@ -394,6 +394,7 @@ everything else is as first written.
 | S-10 | **(v1.2)** In the 60 s before the result graphic, a score seen in any 2 readings is accepted even if not consecutive: the final ball is often shown only briefly before the broadcast cuts to the result (found on KKR vs GT; no change on RCB vs MI) |
 | S-11 | **(v2)** The bar's position and layout are found per video (M7), not configured. Team may be a code (`KKR`) or a full name (`KNIGHT RIDERS`); compact alternative bars at the screen edge are read with the same parser |
 | S-12 | **(v2.1)** A **reversed decision** (e.g. 9-1 back to 9-0 after a review) is accepted when the backward state is stable for ≥ 15 s readings and moves back at most 1 wicket, 1 ball and 6 runs; the rolled-back states are removed. Found on RR vs GT (M52): the RR innings was stuck at a wrongly-shown wicket (6 events read instead of 30). No change on the other matches |
+| S-13 | **(v3, 21 Dec)** **Heaviest consistent chain.** Per innings, the score states kept are the chain that never goes backwards (runs, wickets, balls) and never jumps more than 14 runs / 12 balls, choosing the chain with the most stable seconds on screen. A short misread can no longer lock an innings (EasyOCR once read overs 14 as 16, and the old rule then rejected 4 overs of true readings) or turn a six into a four. Replaces the greedy backwards check; also covers S-12. EasyOCR: 622 → 636 of 655 key moments; Apple Vision unchanged (639) |
 
 ### B.5 Mode 2 rules (no score bar), as built and tested
 
@@ -501,4 +502,4 @@ Full numbers: `Highlights_QA_Report_v2.pdf`.
 | v1.1 | Nov 2026 | Mode 1 rules, tests and three test rounds on RCB vs MI |
 | v2.0 | 7 Dec 2026 | Any-length input; Mode 2 (no score bar) designed |
 | v2.1 | 10 Dec 2026 | Mode 2 models built; blind test on 2 unseen matches; wicket gap rule R-M8; reversed-decision rule S-12 |
-| **v3.0** | **17 Dec 2026** (accuracy tables 7.3–7.4 added 21 Dec) | Rewritten for management: summary, pipeline diagram, model choices. Adds: batting shot type and pace/spin models; captions; new-batter card rule R-M9; speech-to-text and wicket-word tests (rejected); full pipeline on Kaggle GPUs; web app with key moments, filters and match stats; Mode 2 test without a score bar |
+| **v3.0** | **17 Dec 2026** (21 Dec: accuracy tables 7.3–7.4; score-bar rule S-13, Kaggle Mode 1 95 % → 97.1 %) | Rewritten for management: summary, pipeline diagram, model choices. Adds: batting shot type and pace/spin models; captions; new-batter card rule R-M9; speech-to-text and wicket-word tests (rejected); full pipeline on Kaggle GPUs; web app with key moments, filters and match stats; Mode 2 test without a score bar |
