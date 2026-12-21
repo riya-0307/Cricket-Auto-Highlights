@@ -202,6 +202,37 @@ and their commentary was opened only after the reels were made.
   Always guessing the most common shot would score 33–41 %. Broadcast angles hide the bat often, so this is the hardest step.
 - **Pace or spin** is right 93–98 % of the time.
 
+### 7.3 Accuracy of each model
+
+Each model's own accuracy, measured on data it was not trained on. The whole-pipeline numbers are in 7.1.
+
+| Model | Job | Accuracy | Measured on |
+|---|---|---|---|
+| TransNetV2 | Camera cuts | No hand-labelled cut truth. Clip edges land on a cut 84 % of the time; with its cuts the clip starts on the delivery 95 % of the time | RCB vs MI |
+| EfficientNet-B0 | Camera view (12 classes) | Finds the delivery shot for **96 %** of clips. Per frame 55 % (macro F1 0.49). Per camera shot, 8 classes: 76 %, or 80 % with the time model | Validation videos (1,165 frames, 309 camera shots) |
+| EasyOCR / Apple Vision | Reads the score bar | Mode 1 key moments **95 %** with EasyOCR, **97.6 %** with Apple Vision | 10 matches |
+| Delivery GRU | Where each ball starts | Recall **93 %**, precision 73 % (within ±2 s); most extra starts are replays and are then classed as ordinary balls | KKR vs GT |
+| Outcome GRU + wicket rules | Four / six / wicket | Fours + sixes **88 %**, wickets **80 %**, precision about 80 % | 4 held-out matches |
+| Faster R-CNN + RTMPose-l | Find the batter, body keypoints | Pretrained, not measured on their own (they feed the shot model) | — |
+| GCN-TCN pose model | Batting shot (6 shots) | **57–63 %** on IPL footage (62.7 % / 59.8 % / 56.9 %; guessing the most common shot: 33–41 %). **77 %** on the CricShot10 test set | Held-out matches; 247 CricShot10 clips |
+| DINOv2-small + BiGRU | Pace or spin | **97.7 %** (always guessing pace: 81 %); 93–98 % across matches | 386 held-out balls |
+
+The per-frame camera-view accuracy looks low because the labels are given per camera shot while the picture
+changes inside the shot (a delivery shot pans to the outfield once the ball is hit). What matters for the reels is
+finding the delivery shot, which works 96 % of the time.
+
+### 7.4 Models tried and dropped
+
+| Model | Result | Why dropped |
+|---|---|---|
+| MobileNetV3 (camera view) | Delivery shot found for 77 % of clips (EfficientNet-B0: 96 %) | Weaker where it matters |
+| Picture-only batting-shot model | 43 % | Pose model is 57–63 % |
+| 8 batting shots instead of 6 | 49 % | Too many similar shots to separate |
+| Ball-length head | 29 % | Worse than always guessing the most common length (40 %) |
+| Slower-ball head | 89 % | Worse than always guessing "not slower" (93 %) |
+| Commentary speech-to-text (wicket words) | Right 7–9 % of the time | +1 wicket for +16 false clips |
+| Wicket words in on-screen graphics | Right 19 % of the time | OCR misreads them on small frames |
+
 ---
 
 ## 8. Web app
@@ -470,4 +501,4 @@ Full numbers: `Highlights_QA_Report_v2.pdf`.
 | v1.1 | Nov 2026 | Mode 1 rules, tests and three test rounds on RCB vs MI |
 | v2.0 | 7 Dec 2026 | Any-length input; Mode 2 (no score bar) designed |
 | v2.1 | 10 Dec 2026 | Mode 2 models built; blind test on 2 unseen matches; wicket gap rule R-M8; reversed-decision rule S-12 |
-| **v3.0** | **17 Dec 2026** | Rewritten for management: summary, pipeline diagram, model choices. Adds: batting shot type and pace/spin models; captions; new-batter card rule R-M9; speech-to-text and wicket-word tests (rejected); full pipeline on Kaggle GPUs; web app with key moments, filters and match stats; Mode 2 test without a score bar |
+| **v3.0** | **17 Dec 2026** (accuracy tables 7.3–7.4 added 21 Dec) | Rewritten for management: summary, pipeline diagram, model choices. Adds: batting shot type and pace/spin models; captions; new-batter card rule R-M9; speech-to-text and wicket-word tests (rejected); full pipeline on Kaggle GPUs; web app with key moments, filters and match stats; Mode 2 test without a score bar |
